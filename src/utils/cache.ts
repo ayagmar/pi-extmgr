@@ -3,11 +3,11 @@
  */
 import { access, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { CACHE_LIMITS } from "../constants.js";
-import { type InstalledPackage, type SearchCache } from "../types/index.js";
-import { parseNpmSource } from "./format.js";
-import { logWarning } from "./log.js";
-import { getExtmgrCacheDir } from "./pi-paths.js";
+import { CACHE_LIMITS } from "../constants.ts";
+import { type InstalledPackage, type SearchCache } from "../types/index.ts";
+import { parseNpmSource } from "./format.ts";
+import { logWarning } from "./log.ts";
+import { getExtmgrCacheDir } from "./pi-paths.ts";
 
 function cacheDir(): string {
   return getExtmgrCacheDir();

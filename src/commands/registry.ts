@@ -4,24 +4,24 @@ import {
   VERSION,
 } from "@earendil-works/pi-coding-agent";
 import { type AutocompleteItem } from "@earendil-works/pi-tui";
-import { inspectInstalledPackageCompatibility } from "../doctor/compatibility.js";
-import { findRuntimeConflicts } from "../doctor/conflicts.js";
-import { getRuntimeOwners } from "../doctor/runtime.js";
-import { getInstalledPackagesAllScopes } from "../packages/discovery.js";
-import { promptRemove, removePackage, showInstalledPackagesList } from "../packages/management.js";
-import { showRemote } from "../ui/remote.js";
-import { showReport } from "../ui/report.js";
-import { showInstalledPackagesLegacy, showInteractive, showListOnly } from "../ui/unified.js";
-import { notify } from "../utils/notify.js";
-import { handleAutoUpdateSubcommand } from "./auto-update.js";
-import { clearMetadataCacheCommand } from "./cache.js";
-import { getLocalCompletionIndex, getProfileCompletionOptions } from "./completion.js";
-import { HISTORY_ACTIONS, handleHistorySubcommand } from "./history.js";
-import { handleInstallSubcommand, INSTALL_USAGE } from "./install.js";
-import { handleProfileSubcommand } from "./profile.js";
-import { handleTrashSubcommand } from "./trash.js";
-import { type CommandDefinition, type CommandId } from "./types.js";
-import { handleUpdateSubcommand } from "./update.js";
+import { inspectInstalledPackageCompatibility } from "../doctor/compatibility.ts";
+import { findRuntimeConflicts } from "../doctor/conflicts.ts";
+import { getRuntimeOwners } from "../doctor/runtime.ts";
+import { getInstalledPackagesAllScopes } from "../packages/discovery.ts";
+import { promptRemove, removePackage, showInstalledPackagesList } from "../packages/management.ts";
+import { showRemote } from "../ui/remote.ts";
+import { showReport } from "../ui/report.ts";
+import { showInstalledPackagesLegacy, showInteractive, showListOnly } from "../ui/unified.ts";
+import { notify } from "../utils/notify.ts";
+import { handleAutoUpdateSubcommand } from "./auto-update.ts";
+import { clearMetadataCacheCommand } from "./cache.ts";
+import { getLocalCompletionIndex, getProfileCompletionOptions } from "./completion.ts";
+import { HISTORY_ACTIONS, handleHistorySubcommand } from "./history.ts";
+import { handleInstallSubcommand, INSTALL_USAGE } from "./install.ts";
+import { handleProfileSubcommand } from "./profile.ts";
+import { handleTrashSubcommand } from "./trash.ts";
+import { type CommandDefinition, type CommandId } from "./types.ts";
+import { handleUpdateSubcommand } from "./update.ts";
 
 const REMOVE_USAGE = "Usage: /extensions remove <npm:package|git:url|path>";
 

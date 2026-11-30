@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { readSummary } from "../src/utils/fs.js";
+import { readSummary } from "../src/utils/fs.ts";
 
 void test("readSummary flattens multi-line template literal descriptions", async () => {
   const cwd = await mkdtemp(join(tmpdir(), "pi-extmgr-fs-"));

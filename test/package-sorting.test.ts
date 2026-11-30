@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { sortRemotePackages } from "../src/packages/sorting.js";
+import { sortRemotePackages } from "../src/packages/sorting.ts";
 
 void test("remote package sorting supports name, popularity, and recent modes without mutation", () => {
   const packages = [

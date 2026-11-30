@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { type ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import extensionsManager from "../src/index.js";
-import { stopAutoUpdateTimer } from "../src/utils/auto-update.js";
-import { logWarning, setConsoleDiagnosticsEnabled } from "../src/utils/log.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import extensionsManager from "../src/index.ts";
+import { stopAutoUpdateTimer } from "../src/utils/auto-update.ts";
+import { logWarning, setConsoleDiagnosticsEnabled } from "../src/utils/log.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 function captureWarnings(run: () => void): unknown[][] {
   const warnings: unknown[][] = [];

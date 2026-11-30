@@ -1,8 +1,8 @@
 /** Saved manager views and favorites for the Installed workspace. */
 import { type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { notify } from "../../utils/notify.js";
-import { type readSavedViews, writeSavedViews } from "../../utils/views.js";
-import { managerStateToView, type UnifiedManagerViewState } from "./state.js";
+import { notify } from "../../utils/notify.ts";
+import { type readSavedViews, writeSavedViews } from "../../utils/views.ts";
+import { managerStateToView, type UnifiedManagerViewState } from "./state.ts";
 
 export type SavedViewsState = Awaited<ReturnType<typeof readSavedViews>>;
 

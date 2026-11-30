@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getSettingsListSelectedIndex } from "../src/utils/settings-list.js";
+import { getSettingsListSelectedIndex } from "../src/utils/settings-list.ts";
 
 void test("getSettingsListSelectedIndex only accepts integer indices", () => {
   assert.equal(getSettingsListSelectedIndex({ selectedIndex: 0 }), 0);

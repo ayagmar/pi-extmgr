@@ -1,7 +1,7 @@
 /**
  * Formatting utilities
  */
-import { type ExtensionEntry, type InstalledPackage } from "../types/index.js";
+import { type ExtensionEntry, type InstalledPackage } from "../types/index.ts";
 
 export function truncate(text: string, maxLength: number): string {
   if (text.length <= maxLength) return text;

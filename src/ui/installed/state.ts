@@ -1,4 +1,4 @@
-import { type SavedView } from "../../utils/views.js";
+import { type SavedView } from "../../utils/views.ts";
 
 export type UnifiedFilter =
   | "all"

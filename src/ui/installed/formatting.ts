@@ -7,11 +7,11 @@ import {
   type PackageUnifiedItem,
   type State,
   type UnifiedItem,
-} from "../../types/index.js";
-import { formatBytes } from "../../utils/format.js";
-import { getPackageSourceKind } from "../../utils/package-source.js";
-import { getStatusIcon } from "../theme.js";
-import { getLocalItemCurrentPath } from "./items.js";
+} from "../../types/index.ts";
+import { formatBytes } from "../../utils/format.ts";
+import { getPackageSourceKind } from "../../utils/package-source.ts";
+import { getStatusIcon } from "../theme.ts";
+import { getLocalItemCurrentPath } from "./items.ts";
 
 function getPackageStatusIcon(theme: Theme, item: PackageUnifiedItem): string {
   if (item.disabled) return getStatusIcon(theme, "disabled");

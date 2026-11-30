@@ -4,14 +4,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { visibleWidth } from "@earendil-works/pi-tui";
-import { setLocalCompletionIndexForTests } from "../src/commands/completion.js";
-import { checkProfileSource, handleProfileSubcommand } from "../src/commands/profile.js";
-import { getExtensionsAutocompleteItems } from "../src/commands/registry.js";
-import { normalizeProfile } from "../src/profiles/schema.js";
-import { getProfileStorePath, readProfileStore, saveNamedProfile } from "../src/profiles/store.js";
-import { buildHelpLines } from "../src/ui/help.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import { setLocalCompletionIndexForTests } from "../src/commands/completion.ts";
+import { checkProfileSource, handleProfileSubcommand } from "../src/commands/profile.ts";
+import { getExtensionsAutocompleteItems } from "../src/commands/registry.ts";
+import { normalizeProfile } from "../src/profiles/schema.ts";
+import { getProfileStorePath, readProfileStore, saveNamedProfile } from "../src/profiles/store.ts";
+import { buildHelpLines } from "../src/ui/help.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 void test("profile export writes exact installed source, scope, and version", async () => {
   const cwd = await mkdtemp(join(tmpdir(), "pi-extmgr-profile-command-"));

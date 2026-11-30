@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { splitGitRepoAndRef } from "../src/utils/package-source.js";
+import { splitGitRepoAndRef } from "../src/utils/package-source.ts";
 
 void test("Git source parsing preserves refs that contain path separators", () => {
   assert.deepEqual(splitGitRepoAndRef("https://github.com/example/demo.git@feature/team"), {

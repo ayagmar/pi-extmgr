@@ -7,8 +7,8 @@ import {
   clearReloadRequired,
   markReloadRequired,
   readReloadState,
-} from "../src/utils/reload-state.js";
-import { confirmReload } from "../src/utils/ui-helpers.js";
+} from "../src/utils/reload-state.ts";
+import { confirmReload } from "../src/utils/ui-helpers.ts";
 
 void test("reload-required state is versioned, atomic, and coalesces reasons", async () => {
   const dir = await mkdtemp(join(tmpdir(), "pi-extmgr-reload-"));

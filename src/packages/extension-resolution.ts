@@ -4,7 +4,7 @@ import {
   type ResolvedResource,
   SettingsManager,
 } from "@earendil-works/pi-coding-agent";
-import { normalizeConfiguredPackageSource } from "../utils/package-source.js";
+import { normalizeConfiguredPackageSource } from "../utils/package-source.ts";
 
 /** Resolve configured package extensions through Pi without installing missing sources. */
 export async function resolveConfiguredPackageExtensions(

@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { visibleWidth } from "@earendil-works/pi-tui";
-import { clearMetadataCacheCommand } from "../src/commands/cache.js";
-import { clearSearchCache, setSearchCache } from "../src/packages/discovery.js";
-import { type NpmPackage } from "../src/types/index.js";
-import { clearRemotePackageInfoCache } from "../src/ui/discover/metadata.js";
-import { browseRemotePackages, showRemote } from "../src/ui/remote.js";
-import { captureCustomComponent } from "./helpers/custom-component.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import { clearMetadataCacheCommand } from "../src/commands/cache.ts";
+import { clearSearchCache, setSearchCache } from "../src/packages/discovery.ts";
+import { type NpmPackage } from "../src/types/index.ts";
+import { clearRemotePackageInfoCache } from "../src/ui/discover/metadata.ts";
+import { browseRemotePackages, showRemote } from "../src/ui/remote.ts";
+import { captureCustomComponent } from "./helpers/custom-component.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 function setSearchPage(
   query: string,

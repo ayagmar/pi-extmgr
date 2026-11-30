@@ -3,12 +3,12 @@ import {
   type AvailablePackageUpdate,
   type PackageCatalog,
   setPackageCatalogFactory,
-} from "../../src/packages/catalog.js";
-import { type InstalledPackage, type Scope } from "../../src/types/index.js";
+} from "../../src/packages/catalog.ts";
+import { type InstalledPackage, type Scope } from "../../src/types/index.ts";
 import {
   normalizePackageIdentity,
   parsePackageNameAndVersion,
-} from "../../src/utils/package-source.js";
+} from "../../src/utils/package-source.ts";
 
 export function mockPackageCatalog(options?: {
   packages?: InstalledPackage[];

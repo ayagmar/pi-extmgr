@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { CACHE_LIMITS } from "../src/constants.js";
+import { CACHE_LIMITS } from "../src/constants.ts";
 
 void test("metadata cache merges partial package updates without discarding richer fields", async () => {
   const cacheDir = await mkdtemp(join(tmpdir(), "pi-extmgr-cache-"));
@@ -14,7 +14,7 @@ void test("metadata cache merges partial package updates without discarding rich
 
     const cache = (await import(
       `../src/utils/cache.ts?cache-merge=${Date.now()}`
-    )) as typeof import("../src/utils/cache.js");
+    )) as typeof import("../src/utils/cache.ts");
 
     await cache.clearCache();
     await cache.setCachedPackageSize("demo", 2048);
@@ -64,7 +64,7 @@ void test("metadata cache prunes expired entries and bounds package metadata", a
     process.env.PI_EXTMGR_CACHE_DIR = cacheDir;
     const cache = (await import(
       `../src/utils/cache.ts?cache-prune=${Date.now()}`
-    )) as typeof import("../src/utils/cache.js");
+    )) as typeof import("../src/utils/cache.ts");
 
     await cache.clearCache();
     for (let index = 0; index < CACHE_LIMITS.packageInfoMaxSize + 5; index += 1) {
@@ -97,7 +97,7 @@ void test("metadata cache keeps inherited fields on their original TTL", async (
 
     const cache = (await import(
       `../src/utils/cache.ts?cache-ttl=${Math.random()}`
-    )) as typeof import("../src/utils/cache.js");
+    )) as typeof import("../src/utils/cache.ts");
 
     await cache.clearCache();
     await cache.setCachedPackageSize("demo", 2048);

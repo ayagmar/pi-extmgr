@@ -3,12 +3,12 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { runResolvedCommand } from "../src/commands/registry.js";
-import { reviewAndApplyProfileWithOutcome } from "../src/profiles/execute.js";
-import { configurePackageExtensions } from "../src/ui/package-config.js";
-import { showRemote } from "../src/ui/remote.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import { runResolvedCommand } from "../src/commands/registry.ts";
+import { reviewAndApplyProfileWithOutcome } from "../src/profiles/execute.ts";
+import { configurePackageExtensions } from "../src/ui/package-config.ts";
+import { showRemote } from "../src/ui/remote.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 void test("/extensions does not attempt custom panels in explicit RPC mode", async () => {
   const cwd = await mkdtemp(join(tmpdir(), "pi-extmgr-rpc-"));

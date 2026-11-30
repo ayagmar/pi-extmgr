@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { applyPackageExtensionStateChanges } from "../src/packages/extensions.js";
+import { applyPackageExtensionStateChanges } from "../src/packages/extensions.ts";
 
 async function withAgentDir(run: (paths: { agentDir: string; cwd: string }) => Promise<void>) {
   const root = await mkdtemp(join(tmpdir(), "pi-extmgr-settings-writers-"));

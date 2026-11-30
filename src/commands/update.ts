@@ -1,14 +1,14 @@
 import { type ExtensionAPI, type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { getPackageCatalog } from "../packages/catalog.js";
-import { getInstalledPackagesAllScopes } from "../packages/discovery.js";
+import { getPackageCatalog } from "../packages/catalog.ts";
+import { getInstalledPackagesAllScopes } from "../packages/discovery.ts";
 import {
   updatePackage,
   updatePackages,
   updateSelectedPackagesWithOutcome,
-} from "../packages/management.js";
-import { buildUpdatePreview } from "../packages/update-preview.js";
-import { isProjectTrusted } from "../utils/mode.js";
-import { notify } from "../utils/notify.js";
+} from "../packages/management.ts";
+import { buildUpdatePreview } from "../packages/update-preview.ts";
+import { isProjectTrusted } from "../utils/mode.ts";
+import { notify } from "../utils/notify.ts";
 
 export async function handleUpdateSubcommand(
   tokens: string[],

@@ -1,13 +1,13 @@
 import { resolve } from "node:path";
 import { type PackageSource, SettingsManager } from "@earendil-works/pi-coding-agent";
-import { type InstalledPackage, type Scope } from "../types/index.js";
+import { type InstalledPackage, type Scope } from "../types/index.ts";
 import {
   getPackageSourceKind,
   normalizePackageIdentity,
   packageSourceString,
-} from "../utils/package-source.js";
-import { getAgentDir, getProjectConfigDir } from "../utils/pi-paths.js";
-import { throwIfSettingsErrors } from "../utils/settings-errors.js";
+} from "../utils/package-source.ts";
+import { getAgentDir, getProjectConfigDir } from "../utils/pi-paths.ts";
+import { throwIfSettingsErrors } from "../utils/settings-errors.ts";
 
 export interface PackageScopeComparison {
   identity: string;

@@ -4,8 +4,8 @@
 import { homedir } from "node:os";
 import { join, resolve as resolvePath } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isGitLikeSource, isLocalPathSource, parseNpmSource } from "./format.js";
-import { normalizePathIdentity } from "./path-identity.js";
+import { isGitLikeSource, isLocalPathSource, parseNpmSource } from "./format.ts";
+import { normalizePathIdentity } from "./path-identity.ts";
 
 export type PackageSourceKind = "npm" | "git" | "local" | "unknown";
 

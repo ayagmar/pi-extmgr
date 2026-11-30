@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildUpdatePreview } from "../src/packages/update-preview.js";
+import { buildUpdatePreview } from "../src/packages/update-preview.ts";
 
 void test("update preview marks only selected available package identities", () => {
   const preview = buildUpdatePreview(

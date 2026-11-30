@@ -2,7 +2,7 @@
  * File system utilities
  */
 import { access, readFile } from "node:fs/promises";
-import { truncate } from "./format.js";
+import { truncate } from "./format.ts";
 
 function formatSummary(text: string): string {
   return truncate(text.replace(/\s+/g, " ").trim(), 80);

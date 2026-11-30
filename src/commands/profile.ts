@@ -10,7 +10,7 @@ import {
   type ExtensionCommandContext,
   getAgentDir,
 } from "@earendil-works/pi-coding-agent";
-import { formatPlan, reviewAndApplyProfileWithOutcome } from "../profiles/execute.js";
+import { formatPlan, reviewAndApplyProfileWithOutcome } from "../profiles/execute.ts";
 import {
   buildProfileImportReview,
   deleteProfile,
@@ -22,19 +22,19 @@ import {
   prepareProfileImport,
   renameProfile,
   saveProfile,
-} from "../profiles/management.js";
-import { evaluateProfileReview, formatProfileReviewDetails } from "../profiles/review.js";
-import { getCurrentProfile } from "../profiles/runtime-state.js";
+} from "../profiles/management.ts";
+import { evaluateProfileReview, formatProfileReviewDetails } from "../profiles/review.ts";
+import { getCurrentProfile } from "../profiles/runtime-state.ts";
 import {
   type ExtmgrProfile,
   type ProfilePackage,
   parseExternalProfile,
-} from "../profiles/schema.js";
-import { loadProfileSource } from "../profiles/source.js";
-import { readProfileRestorePoints } from "../profiles/store.js";
-import { showListReport, showReport } from "../ui/report.js";
-import { notify } from "../utils/notify.js";
-import { confirmAction } from "../utils/ui-helpers.js";
+} from "../profiles/schema.ts";
+import { loadProfileSource } from "../profiles/source.ts";
+import { readProfileRestorePoints } from "../profiles/store.ts";
+import { showListReport, showReport } from "../ui/report.ts";
+import { notify } from "../utils/notify.ts";
+import { confirmAction } from "../utils/ui-helpers.ts";
 
 const PROFILE_USAGE =
   "Usage: /extensions profile <export|save|list|delete|rename|duplicate|dry-run|apply|compare|import|check|recover> [name|source] [destination] [--json|--strict|--force|--name <name>]";

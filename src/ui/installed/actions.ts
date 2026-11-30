@@ -7,37 +7,37 @@
  * pending-changes guard, and navigation to other workspaces.
  */
 import { type ExtensionAPI, type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { setExtensionState } from "../../extensions/discovery.js";
-import { updatePackagesWithOutcome } from "../../packages/management.js";
+import { setExtensionState } from "../../extensions/discovery.ts";
+import { updatePackagesWithOutcome } from "../../packages/management.ts";
 import {
   type LocalUnifiedItem,
   type State,
   type UnifiedAction,
   type UnifiedItem,
-} from "../../types/index.js";
-import { promptAutoUpdateWizard } from "../../utils/auto-update.js";
-import { parseChoiceByLabel } from "../../utils/command.js";
-import { logExtensionToggle } from "../../utils/history.js";
-import { isProjectTrusted, tryOperation } from "../../utils/mode.js";
-import { markReloadRequired } from "../../utils/reload-state.js";
-import { getShowFooterStatus, setShowFooterStatus } from "../../utils/settings.js";
-import { updateExtmgrStatus } from "../../utils/status.js";
-import { confirmReload } from "../../utils/ui-helpers.js";
-import { type readSavedViews } from "../../utils/views.js";
-import { getPendingToggleChangeCount } from "../footer.js";
-import { showHelp } from "../help.js";
-import { showRemote } from "../remote.js";
-import { runAuxWorkspaceScreens } from "../workspace/router.js";
-import { handleBulkAction } from "./bulk.js";
+} from "../../types/index.ts";
+import { promptAutoUpdateWizard } from "../../utils/auto-update.ts";
+import { parseChoiceByLabel } from "../../utils/command.ts";
+import { logExtensionToggle } from "../../utils/history.ts";
+import { isProjectTrusted, tryOperation } from "../../utils/mode.ts";
+import { markReloadRequired } from "../../utils/reload-state.ts";
+import { getShowFooterStatus, setShowFooterStatus } from "../../utils/settings.ts";
+import { updateExtmgrStatus } from "../../utils/status.ts";
+import { confirmReload } from "../../utils/ui-helpers.ts";
+import { type readSavedViews } from "../../utils/views.ts";
+import { getPendingToggleChangeCount } from "../footer.ts";
+import { showHelp } from "../help.ts";
+import { showRemote } from "../remote.ts";
+import { runAuxWorkspaceScreens } from "../workspace/router.ts";
+import { handleBulkAction } from "./bulk.ts";
 import {
   handleLocalItemAction,
   handlePackageItemAction,
   type LocalActionSelection,
   type PackageActionSelection,
-} from "./item-actions.js";
-import { getToggleItemsForApply } from "./items.js";
-import { type UnifiedManagerViewState } from "./state.js";
-import { handleViewsAction } from "./views.js";
+} from "./item-actions.ts";
+import { getToggleItemsForApply } from "./items.ts";
+import { type UnifiedManagerViewState } from "./state.ts";
+import { handleViewsAction } from "./views.ts";
 
 async function applyStagedChanges(
   items: LocalUnifiedItem[],

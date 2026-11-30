@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { type InstalledPackage } from "../types/index.js";
+import { type InstalledPackage } from "../types/index.ts";
 
 export interface CompatibilityInput {
   packageName: string;

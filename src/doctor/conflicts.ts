@@ -1,5 +1,5 @@
-import { normalizePathIdentity } from "../utils/path-identity.js";
-import { type RuntimeOwner } from "./runtime.js";
+import { normalizePathIdentity } from "../utils/path-identity.ts";
+import { type RuntimeOwner } from "./runtime.ts";
 
 export interface RuntimeConflict {
   kind: RuntimeOwner["kind"];

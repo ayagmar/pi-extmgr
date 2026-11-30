@@ -3,16 +3,16 @@ import {
   type ExtensionCommandContext,
   type ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
-import { showReport } from "../ui/report.js";
+import { showReport } from "../ui/report.ts";
 import {
   disableAutoUpdate,
   enableAutoUpdate,
   getAutoUpdateStatus,
   promptAutoUpdateWizard,
-} from "../utils/auto-update.js";
-import { notify } from "../utils/notify.js";
-import { parseDuration } from "../utils/settings.js";
-import { updateExtmgrStatus } from "../utils/status.js";
+} from "../utils/auto-update.ts";
+import { notify } from "../utils/notify.ts";
+import { parseDuration } from "../utils/settings.ts";
+import { updateExtmgrStatus } from "../utils/status.ts";
 
 function onUpdateAvailable(
   ctx: ExtensionCommandContext | ExtensionContext,

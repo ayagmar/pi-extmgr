@@ -1,6 +1,6 @@
 /** Shared workspace navigation header and keyboard handling. */
 import { isKeyRelease, Key, matchesKey } from "@earendil-works/pi-tui";
-import { type WorkspaceScreen } from "../../types/index.js";
+import { type WorkspaceScreen } from "../../types/index.ts";
 
 /**
  * How a workspace screen ended: navigate to another screen, "reloaded" when

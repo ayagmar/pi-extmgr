@@ -1,34 +1,34 @@
 /** Single-item action flows for the Installed workspace: menus, details, mutations. */
 import { type ExtensionAPI, type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { removeLocalExtension } from "../../extensions/discovery.js";
-import { undoExtensionTrash } from "../../extensions/trash.js";
+import { removeLocalExtension } from "../../extensions/discovery.ts";
+import { undoExtensionTrash } from "../../extensions/trash.ts";
 import {
   applyPackageStateChange,
   discardPackageSnapshot,
   togglePackage,
-} from "../../packages/activation.js";
-import { getInstalledPackagesAllScopes } from "../../packages/discovery.js";
-import { removePackageWithOutcome, updatePackageWithOutcome } from "../../packages/management.js";
-import { comparePackageScopes, movePackageBetweenScopes } from "../../packages/scopes.js";
+} from "../../packages/activation.ts";
+import { getInstalledPackagesAllScopes } from "../../packages/discovery.ts";
+import { removePackageWithOutcome, updatePackageWithOutcome } from "../../packages/management.ts";
+import { comparePackageScopes, movePackageBetweenScopes } from "../../packages/scopes.ts";
 import {
   type InstalledPackage,
   type LocalUnifiedItem,
   type State,
   type UnifiedItem,
-} from "../../types/index.js";
-import { parseChoiceByLabel } from "../../utils/command.js";
-import { formatBytes } from "../../utils/format.js";
+} from "../../types/index.ts";
+import { parseChoiceByLabel } from "../../utils/command.ts";
+import { formatBytes } from "../../utils/format.ts";
 import {
   formatChangeEntry,
   logExtensionDelete,
   queryPackageTimeline,
-} from "../../utils/history.js";
-import { isProjectTrusted } from "../../utils/mode.js";
-import { confirmReload } from "../../utils/ui-helpers.js";
-import { configurePackageExtensions } from "../package-config.js";
-import { showReport } from "../report.js";
-import { formatPackageExtensionState } from "./formatting.js";
-import { getLocalItemCurrentPath } from "./items.js";
+} from "../../utils/history.ts";
+import { isProjectTrusted } from "../../utils/mode.ts";
+import { confirmReload } from "../../utils/ui-helpers.ts";
+import { configurePackageExtensions } from "../package-config.ts";
+import { showReport } from "../report.ts";
+import { formatPackageExtensionState } from "./formatting.ts";
+import { getLocalItemCurrentPath } from "./items.ts";
 
 /** Guard invoked before destructive/leaving actions while toggles are staged. */
 export type PendingChangesGuard = (destinationLabel: string) => Promise<"continue" | "stay">;

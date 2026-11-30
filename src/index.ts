@@ -9,30 +9,30 @@ import {
   type ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
 import { Key } from "@earendil-works/pi-tui";
-import { createAutoUpdateNotificationHandler } from "./commands/auto-update.js";
-import { refreshLocalCompletionIndex } from "./commands/completion.js";
+import { createAutoUpdateNotificationHandler } from "./commands/auto-update.ts";
+import { refreshLocalCompletionIndex } from "./commands/completion.ts";
 import {
   getExtensionsAutocompleteItems,
   resolveCommand,
   runResolvedCommand,
   showNonInteractiveHelp,
   showUnknownCommandMessage,
-} from "./commands/registry.js";
-import { installPackage } from "./packages/install.js";
-import { restorePiTitle } from "./ui/workspace/title.js";
+} from "./commands/registry.ts";
+import { installPackage } from "./packages/install.ts";
+import { restorePiTitle } from "./ui/workspace/title.ts";
 import {
   type ContextProvider,
   startAutoUpdateTimer,
   stopAutoUpdateTimer,
-} from "./utils/auto-update.js";
-import { tokenizeArgs } from "./utils/command.js";
-import { isPackageSource } from "./utils/format.js";
-import { logWarning, setConsoleDiagnosticsEnabled } from "./utils/log.js";
-import { isProjectTrusted } from "./utils/mode.js";
-import { clearReloadRequired } from "./utils/reload-state.js";
-import { getAutoUpdateConfig, hydrateAutoUpdateConfig } from "./utils/settings.js";
-import { updateExtmgrStatus } from "./utils/status.js";
-import { wasContextReloaded } from "./utils/ui-helpers.js";
+} from "./utils/auto-update.ts";
+import { tokenizeArgs } from "./utils/command.ts";
+import { isPackageSource } from "./utils/format.ts";
+import { logWarning, setConsoleDiagnosticsEnabled } from "./utils/log.ts";
+import { isProjectTrusted } from "./utils/mode.ts";
+import { clearReloadRequired } from "./utils/reload-state.ts";
+import { getAutoUpdateConfig, hydrateAutoUpdateConfig } from "./utils/settings.ts";
+import { updateExtmgrStatus } from "./utils/status.ts";
+import { wasContextReloaded } from "./utils/ui-helpers.ts";
 
 async function executeExtensionsCommand(
   args: string,

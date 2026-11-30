@@ -13,7 +13,7 @@ import {
   getAgentDir,
   SettingsManager,
 } from "@earendil-works/pi-coding-agent";
-import { CONFIG_DIR_NAME } from "../utils/pi-paths.js";
+import { CONFIG_DIR_NAME } from "../utils/pi-paths.ts";
 
 /**
  * Whether pi loads each top-level extension file it found (auto-discovered or

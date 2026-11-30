@@ -1,4 +1,4 @@
-import { type NpmPackage } from "../types/index.js";
+import { type NpmPackage } from "../types/index.ts";
 
 export interface PackageBadges {
   installed: boolean;

@@ -2,9 +2,9 @@
  * Common UI helper patterns
  */
 import { type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { UI } from "../constants.js";
-import { notify, error as notifyError } from "./notify.js";
-import { markReloadRequired } from "./reload-state.js";
+import { UI } from "../constants.ts";
+import { notify, error as notifyError } from "./notify.ts";
+import { markReloadRequired } from "./reload-state.ts";
 
 const reloadedContexts = new WeakSet<object>();
 

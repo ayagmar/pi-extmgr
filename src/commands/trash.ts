@@ -3,11 +3,11 @@ import {
   listExtensionTrash,
   purgeExtensionTrash,
   undoExtensionTrash,
-} from "../extensions/trash.js";
-import { showListReport } from "../ui/report.js";
-import { notify } from "../utils/notify.js";
-import { getExtmgrTrashDir } from "../utils/pi-paths.js";
-import { confirmAction, confirmReload } from "../utils/ui-helpers.js";
+} from "../extensions/trash.ts";
+import { showListReport } from "../ui/report.ts";
+import { notify } from "../utils/notify.ts";
+import { getExtmgrTrashDir } from "../utils/pi-paths.ts";
+import { confirmAction, confirmReload } from "../utils/ui-helpers.ts";
 
 const TRASH_USAGE = "Usage: /extensions trash <list|restore [index]|purge [index|all]>";
 

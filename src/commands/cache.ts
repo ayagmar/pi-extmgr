@@ -1,10 +1,10 @@
 import { type ExtensionAPI, type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { clearSearchCache } from "../packages/discovery.js";
-import { clearRemotePackageInfoCache } from "../ui/discover/metadata.js";
-import { clearCache } from "../utils/cache.js";
-import { logCacheClear } from "../utils/history.js";
-import { notify } from "../utils/notify.js";
-import { updateExtmgrStatus } from "../utils/status.js";
+import { clearSearchCache } from "../packages/discovery.ts";
+import { clearRemotePackageInfoCache } from "../ui/discover/metadata.ts";
+import { clearCache } from "../utils/cache.ts";
+import { logCacheClear } from "../utils/history.ts";
+import { notify } from "../utils/notify.ts";
+import { updateExtmgrStatus } from "../utils/status.ts";
 
 export async function clearMetadataCacheCommand(
   ctx: ExtensionCommandContext,

@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { getExtmgrCacheDir } from "../utils/pi-paths.js";
-import { type ExtmgrProfile, normalizeProfile, parseExternalProfile } from "./schema.js";
+import { getExtmgrCacheDir } from "../utils/pi-paths.ts";
+import { type ExtmgrProfile, normalizeProfile, parseExternalProfile } from "./schema.ts";
 
 export interface ProfileStoreFile {
   version: 1;

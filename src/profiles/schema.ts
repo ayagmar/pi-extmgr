@@ -1,11 +1,11 @@
-import { normalizePackageSource, parseNpmSource, toPiGitSource } from "../utils/format.js";
+import { normalizePackageSource, parseNpmSource, toPiGitSource } from "../utils/format.ts";
 import {
   getPackageSourceKind,
   normalizePackageIdentity,
   splitGitRepoAndRef,
   stripGitSourcePrefix,
-} from "../utils/package-source.js";
-import { getProjectConfigDir } from "../utils/pi-paths.js";
+} from "../utils/package-source.ts";
+import { getProjectConfigDir } from "../utils/pi-paths.ts";
 
 const PROFILE_SCHEMA_VERSION = 1 as const;
 

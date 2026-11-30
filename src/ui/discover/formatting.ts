@@ -1,8 +1,8 @@
 /** Pure formatting helpers for Discover browse rows and detail panes. */
 import { type Theme } from "@earendil-works/pi-coding-agent";
-import { type NpmPackage } from "../../types/index.js";
-import { formatCompactCount } from "../layout.js";
-import { formatCount } from "./metadata.js";
+import { type NpmPackage } from "../../types/index.ts";
+import { formatCompactCount } from "../layout.ts";
+import { formatCount } from "./metadata.ts";
 
 export function formatRemotePackageLabel(pkg: NpmPackage, theme: Theme): string {
   const name = theme.bold(pkg.name);

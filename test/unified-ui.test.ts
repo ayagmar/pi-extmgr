@@ -5,10 +5,10 @@ import { join } from "node:path";
 import test from "node:test";
 import { initTheme } from "@earendil-works/pi-coding-agent";
 import { visibleWidth } from "@earendil-works/pi-tui";
-import { showInteractive } from "../src/ui/unified.js";
-import { captureCustomComponent } from "./helpers/custom-component.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import { showInteractive } from "../src/ui/unified.ts";
+import { captureCustomComponent } from "./helpers/custom-component.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 initTheme();
 
@@ -711,7 +711,7 @@ void test("/extensions keeps staged changes when staying in the manager", async 
 });
 
 void test("manager hints use the active public selection bindings", async () => {
-  const { buildFooterShortcuts } = await import("../src/ui/footer.js");
+  const { buildFooterShortcuts } = await import("../src/ui/footer.ts");
   const hints = buildFooterShortcuts(
     { selectedType: "package", pendingChanges: 0, selectedPackages: 2 },
     {

@@ -7,13 +7,13 @@ import {
   type ExtensionContext,
   getAgentDir,
 } from "@earendil-works/pi-coding-agent";
-import { getPackageCatalog, type PackageCatalog } from "../packages/catalog.js";
-import { getAutoUpdateStatus, refreshKnownUpdates } from "./auto-update.js";
-import { isProjectTrusted } from "./mode.js";
-import { normalizePackageIdentity } from "./package-source.js";
-import { getProjectConfigDir } from "./pi-paths.js";
-import { readReloadState } from "./reload-state.js";
-import { getAutoUpdateConfigAsync, getShowFooterStatus, saveAutoUpdateConfig } from "./settings.js";
+import { getPackageCatalog, type PackageCatalog } from "../packages/catalog.ts";
+import { getAutoUpdateStatus, refreshKnownUpdates } from "./auto-update.ts";
+import { isProjectTrusted } from "./mode.ts";
+import { normalizePackageIdentity } from "./package-source.ts";
+import { getProjectConfigDir } from "./pi-paths.ts";
+import { readReloadState } from "./reload-state.ts";
+import { getAutoUpdateConfigAsync, getShowFooterStatus, saveAutoUpdateConfig } from "./settings.ts";
 
 type CatalogInstalledPackages = Awaited<ReturnType<PackageCatalog["listInstalledPackages"]>>;
 

@@ -2,7 +2,7 @@
  * Help display
  */
 import { type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { showReport } from "./report.js";
+import { showReport } from "./report.ts";
 
 /** Keep help compact and scannable without repeating every footer hint. */
 export function buildHelpLines(): string[] {

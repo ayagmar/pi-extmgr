@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { type RuntimeConflict } from "../src/doctor/conflicts.js";
-import { type ExtensionEntry, type InstalledPackage } from "../src/types/index.js";
+import { type RuntimeConflict } from "../src/doctor/conflicts.ts";
+import { type ExtensionEntry, type InstalledPackage } from "../src/types/index.ts";
 import {
   findConflictLocalOwners,
   findConflictPackageOwners,
   planSafeConflictFixes,
-} from "../src/ui/health.js";
+} from "../src/ui/health.ts";
 
 function conflictWith(owners: Array<Partial<RuntimeConflict["owners"][number]>>): RuntimeConflict {
   return {
@@ -147,7 +147,7 @@ void test("safe conflict fixes only disable enabled local extensions shadowing p
 });
 
 void test("auto vs auto conflicts are detected but never auto-fixed", async () => {
-  const { findRuntimeConflicts } = await import("../src/doctor/conflicts.js");
+  const { findRuntimeConflicts } = await import("../src/doctor/conflicts.ts");
   const conflicts = findRuntimeConflicts([
     {
       kind: "command",

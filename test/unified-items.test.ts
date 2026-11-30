@@ -3,13 +3,13 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { discoverPackageExtensions } from "../src/packages/extensions.js";
+import { discoverPackageExtensions } from "../src/packages/extensions.ts";
 import {
   type ExtensionEntry,
   type InstalledPackage,
   type PackageExtensionEntry,
-} from "../src/types/index.js";
-import { buildUnifiedItems } from "../src/ui/installed/items.js";
+} from "../src/types/index.ts";
+import { buildUnifiedItems } from "../src/ui/installed/items.ts";
 
 function createPackage(source: string, name: string): InstalledPackage {
   return {

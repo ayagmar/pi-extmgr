@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { setLocalCompletionIndexForTests } from "../src/commands/completion.js";
+import { setLocalCompletionIndexForTests } from "../src/commands/completion.ts";
 import {
   getExtensionsAutocompleteItems,
   resolveCommand,
   runResolvedCommand,
-} from "../src/commands/registry.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+} from "../src/commands/registry.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 void test("resolveCommand defaults to local when no args are provided", () => {
   const resolved = resolveCommand([]);

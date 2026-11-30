@@ -1,18 +1,18 @@
 /** Coordinated bulk package operations for the Installed workspace. */
 import { type ExtensionAPI, type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { togglePackage } from "../../packages/activation.js";
-import { getPackageCatalog } from "../../packages/catalog.js";
-import { clearSearchCache } from "../../packages/discovery.js";
-import { clearPackageEntrypointCache } from "../../packages/extensions.js";
-import { type State, type UnifiedItem } from "../../types/index.js";
-import { parseChoiceByLabel } from "../../utils/command.js";
-import { logPackageRemove, logPackageUpdate } from "../../utils/history.js";
-import { isProjectTrusted } from "../../utils/mode.js";
-import { normalizePackageIdentity } from "../../utils/package-source.js";
-import { clearUpdatesAvailable } from "../../utils/settings.js";
-import { confirmReload } from "../../utils/ui-helpers.js";
-import { runTaskWithLoader } from "../async-task.js";
-import { showReport } from "../report.js";
+import { togglePackage } from "../../packages/activation.ts";
+import { getPackageCatalog } from "../../packages/catalog.ts";
+import { clearSearchCache } from "../../packages/discovery.ts";
+import { clearPackageEntrypointCache } from "../../packages/extensions.ts";
+import { type State, type UnifiedItem } from "../../types/index.ts";
+import { parseChoiceByLabel } from "../../utils/command.ts";
+import { logPackageRemove, logPackageUpdate } from "../../utils/history.ts";
+import { isProjectTrusted } from "../../utils/mode.ts";
+import { normalizePackageIdentity } from "../../utils/package-source.ts";
+import { clearUpdatesAvailable } from "../../utils/settings.ts";
+import { confirmReload } from "../../utils/ui-helpers.ts";
+import { runTaskWithLoader } from "../async-task.ts";
+import { showReport } from "../report.ts";
 
 const BULK_ACTION_OPTIONS = {
   update: "Update selected packages",

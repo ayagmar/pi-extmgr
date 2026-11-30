@@ -4,41 +4,41 @@
 import { mkdir, rename, rm } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { type ExtensionAPI, type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { TIMEOUTS } from "../constants.js";
-import { moveToExtensionTrash, type TrashRecord, undoExtensionTrash } from "../extensions/trash.js";
-import { runTaskWithLoader } from "../ui/async-task.js";
-import { parseChoiceByLabel } from "../utils/command.js";
-import { normalizePackageSource } from "../utils/format.js";
-import { fileExists } from "../utils/fs.js";
-import { logPackageInstall } from "../utils/history.js";
-import { logWarning } from "../utils/log.js";
-import { isProjectTrusted, tryOperation } from "../utils/mode.js";
+import { TIMEOUTS } from "../constants.ts";
+import { moveToExtensionTrash, type TrashRecord, undoExtensionTrash } from "../extensions/trash.ts";
+import { runTaskWithLoader } from "../ui/async-task.ts";
+import { parseChoiceByLabel } from "../utils/command.ts";
+import { normalizePackageSource } from "../utils/format.ts";
+import { fileExists } from "../utils/fs.ts";
+import { logPackageInstall } from "../utils/history.ts";
+import { logWarning } from "../utils/log.ts";
+import { isProjectTrusted, tryOperation } from "../utils/mode.ts";
 import {
   downloadToFile,
   MAX_COMPRESSED_DOWNLOAD_BYTES,
   MAX_DIRECT_EXTENSION_BYTES,
-} from "../utils/network.js";
-import { notify, error as notifyError, success } from "../utils/notify.js";
-import { execNpm } from "../utils/npm-exec.js";
-import { normalizePackageIdentity } from "../utils/package-source.js";
+} from "../utils/network.ts";
+import { notify, error as notifyError, success } from "../utils/notify.ts";
+import { execNpm } from "../utils/npm-exec.ts";
+import { normalizePackageIdentity } from "../utils/package-source.ts";
 import {
   getExtmgrTrashDir,
   getGlobalExtensionsDir,
   getGlobalSettingsLabel,
   getProjectExtensionsDir,
   getProjectSettingsLabel,
-} from "../utils/pi-paths.js";
-import { getProgressMessage } from "../utils/progress.js";
-import { clearUpdatesAvailable } from "../utils/settings.js";
-import { updateExtmgrStatus } from "../utils/status.js";
-import { confirmAction, confirmReload, showProgress } from "../utils/ui-helpers.js";
-import { getPackageCatalog } from "./catalog.js";
-import { clearSearchCache } from "./discovery.js";
+} from "../utils/pi-paths.ts";
+import { getProgressMessage } from "../utils/progress.ts";
+import { clearUpdatesAvailable } from "../utils/settings.ts";
+import { updateExtmgrStatus } from "../utils/status.ts";
+import { confirmAction, confirmReload, showProgress } from "../utils/ui-helpers.ts";
+import { getPackageCatalog } from "./catalog.ts";
+import { clearSearchCache } from "./discovery.ts";
 import {
   clearPackageEntrypointCache,
   discoverPackageExtensionEntrypoints,
   readPackageManifest,
-} from "./extensions.js";
+} from "./extensions.ts";
 
 export type InstallScope = "global" | "project";
 

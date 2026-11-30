@@ -8,9 +8,9 @@ import {
   type ExtensionCommandContext,
   type ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
-import { CACHE_LIMITS, PAGE_SIZE, TIMEOUTS } from "../constants.js";
-import { type InstalledPackage, type NpmPackage, type SearchCache } from "../types/index.js";
-import { createAbortError, throwIfAborted } from "../utils/abort.js";
+import { CACHE_LIMITS, PAGE_SIZE, TIMEOUTS } from "../constants.ts";
+import { type InstalledPackage, type NpmPackage, type SearchCache } from "../types/index.ts";
+import { createAbortError, throwIfAborted } from "../utils/abort.ts";
 import {
   getCachedPackage,
   getCachedPackageSize,
@@ -19,14 +19,14 @@ import {
   setCachedPackage,
   setCachedPackageSize,
   setCachedSearch,
-} from "../utils/cache.js";
-import { parseNpmSource } from "../utils/format.js";
-import { readSummary } from "../utils/fs.js";
-import { isProjectTrusted } from "../utils/mode.js";
-import { fetchWithTimeout } from "../utils/network.js";
-import { execNpm } from "../utils/npm-exec.js";
-import { getPackageSourceKind } from "../utils/package-source.js";
-import { getPackageCatalog } from "./catalog.js";
+} from "../utils/cache.ts";
+import { parseNpmSource } from "../utils/format.ts";
+import { readSummary } from "../utils/fs.ts";
+import { isProjectTrusted } from "../utils/mode.ts";
+import { fetchWithTimeout } from "../utils/network.ts";
+import { execNpm } from "../utils/npm-exec.ts";
+import { getPackageSourceKind } from "../utils/package-source.ts";
+import { getPackageCatalog } from "./catalog.ts";
 
 const NPM_SEARCH_API = "https://registry.npmjs.org/-/v1/search";
 const NPM_SEARCH_MAX_PAGE_SIZE = 250;

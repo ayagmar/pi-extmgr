@@ -7,35 +7,35 @@ import {
   VERSION,
 } from "@earendil-works/pi-coding-agent";
 import { Key, matchesKey, truncateToWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
-import { handleTrashSubcommand } from "../commands/trash.js";
-import { inspectInstalledPackageCompatibility } from "../doctor/compatibility.js";
+import { handleTrashSubcommand } from "../commands/trash.ts";
+import { inspectInstalledPackageCompatibility } from "../doctor/compatibility.ts";
 import {
   describeConflictOwner,
   findRuntimeConflicts,
   type RuntimeConflict,
-} from "../doctor/conflicts.js";
-import { getRuntimeOwners, type RuntimeOwner } from "../doctor/runtime.js";
-import { discoverExtensions, setExtensionState } from "../extensions/discovery.js";
-import { listExtensionTrash, type TrashRecord } from "../extensions/trash.js";
-import { getInstalledPackagesAllScopes } from "../packages/discovery.js";
-import { removePackageWithOutcome } from "../packages/management.js";
-import { movePackageBetweenScopes } from "../packages/scopes.js";
-import { type InstalledPackage } from "../types/index.js";
-import { activeKeyHint } from "../utils/key-hints.js";
-import { isProjectTrusted, requireCustomUI, runCustomUI } from "../utils/mode.js";
-import { notify } from "../utils/notify.js";
-import { normalizePackageIdentity } from "../utils/package-source.js";
-import { normalizePathIdentity } from "../utils/path-identity.js";
-import { getExtmgrTrashDir } from "../utils/pi-paths.js";
-import { type ReloadRequiredState, readReloadState } from "../utils/reload-state.js";
-import { confirmReload, reloadNow } from "../utils/ui-helpers.js";
-import { getStatusIcon } from "./theme.js";
+} from "../doctor/conflicts.ts";
+import { getRuntimeOwners, type RuntimeOwner } from "../doctor/runtime.ts";
+import { discoverExtensions, setExtensionState } from "../extensions/discovery.ts";
+import { listExtensionTrash, type TrashRecord } from "../extensions/trash.ts";
+import { getInstalledPackagesAllScopes } from "../packages/discovery.ts";
+import { removePackageWithOutcome } from "../packages/management.ts";
+import { movePackageBetweenScopes } from "../packages/scopes.ts";
+import { type InstalledPackage } from "../types/index.ts";
+import { activeKeyHint } from "../utils/key-hints.ts";
+import { isProjectTrusted, requireCustomUI, runCustomUI } from "../utils/mode.ts";
+import { notify } from "../utils/notify.ts";
+import { normalizePackageIdentity } from "../utils/package-source.ts";
+import { normalizePathIdentity } from "../utils/path-identity.ts";
+import { getExtmgrTrashDir } from "../utils/pi-paths.ts";
+import { type ReloadRequiredState, readReloadState } from "../utils/reload-state.ts";
+import { confirmReload, reloadNow } from "../utils/ui-helpers.ts";
+import { getStatusIcon } from "./theme.ts";
 import {
   buildWorkspaceNavigation,
   matchWorkspaceNavigation,
   type WorkspaceExit,
-} from "./workspace/navigation.js";
-import { setWorkspaceTitle } from "./workspace/title.js";
+} from "./workspace/navigation.ts";
+import { setWorkspaceTitle } from "./workspace/title.ts";
 
 type HealthAction =
   | { type: "refresh" }

@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { normalizeViewsFile, readSavedViews, writeSavedViews } from "../src/utils/views.js";
+import { normalizeViewsFile, readSavedViews, writeSavedViews } from "../src/utils/views.ts";
 
 void test("saved views normalize versioned view, favorite, and recent state", () => {
   const result = normalizeViewsFile({

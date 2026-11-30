@@ -2,8 +2,8 @@
  * Footer helpers for the unified extension manager UI
  */
 import { type KeybindingsManager } from "@earendil-works/pi-coding-agent";
-import { type State, type UnifiedItem } from "../types/index.js";
-import { activeKeyHint } from "../utils/key-hints.js";
+import { type State, type UnifiedItem } from "../types/index.ts";
+import { activeKeyHint } from "../utils/key-hints.ts";
 
 export interface FooterState {
   selectedType?: UnifiedItem["type"];

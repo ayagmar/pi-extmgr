@@ -3,7 +3,7 @@ import { access, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { downloadToFile, fetchBoundedBytes, fetchWithTimeout } from "../src/utils/network.js";
+import { downloadToFile, fetchBoundedBytes, fetchWithTimeout } from "../src/utils/network.ts";
 
 void test("fetchWithTimeout enforces the timeout while reading the response body", async () => {
   const originalFetch = globalThis.fetch;

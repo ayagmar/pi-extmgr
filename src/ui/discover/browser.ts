@@ -8,16 +8,16 @@ import {
   truncateToWidth,
   wrapTextWithAnsi,
 } from "@earendil-works/pi-tui";
-import { PAGE_SIZE } from "../../constants.js";
-import { type RemotePackageSort, sortRemotePackages } from "../../packages/sorting.js";
-import { type BrowseAction, type NpmPackage } from "../../types/index.js";
-import { truncate } from "../../utils/format.js";
-import { activeKeyHint } from "../../utils/key-hints.js";
-import { composeColumns, formatCompactCount, TWO_PANE_MIN_WIDTH } from "../layout.js";
-import { getCenteredVisibleRange, moveListSelection } from "../list-navigation.js";
-import { buildWorkspaceNavigation, matchWorkspaceNavigation } from "../workspace/navigation.js";
-import { formatRemotePackageDetails, formatRemotePackageLabel } from "./formatting.js";
-import { type RemoteBrowseSource } from "./query.js";
+import { PAGE_SIZE } from "../../constants.ts";
+import { type RemotePackageSort, sortRemotePackages } from "../../packages/sorting.ts";
+import { type BrowseAction, type NpmPackage } from "../../types/index.ts";
+import { truncate } from "../../utils/format.ts";
+import { activeKeyHint } from "../../utils/key-hints.ts";
+import { composeColumns, formatCompactCount, TWO_PANE_MIN_WIDTH } from "../layout.ts";
+import { getCenteredVisibleRange, moveListSelection } from "../list-navigation.ts";
+import { buildWorkspaceNavigation, matchWorkspaceNavigation } from "../workspace/navigation.ts";
+import { formatRemotePackageDetails, formatRemotePackageLabel } from "./formatting.ts";
+import { type RemoteBrowseSource } from "./query.ts";
 
 export class RemotePackageBrowser implements Focusable {
   private readonly searchInput = new Input();

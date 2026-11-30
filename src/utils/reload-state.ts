@@ -1,6 +1,6 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { getExtmgrCacheDir } from "./pi-paths.js";
+import { getExtmgrCacheDir } from "./pi-paths.ts";
 
 export interface ReloadRequiredState {
   version: 1;

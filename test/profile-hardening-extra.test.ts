@@ -3,26 +3,26 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { validateCompatibility } from "../src/doctor/compatibility.js";
-import { type PackageCatalog, setPackageCatalogFactory } from "../src/packages/catalog.js";
-import { planProfileApplication } from "../src/profiles/apply.js";
-import { applyProfileWithOutcome } from "../src/profiles/execute.js";
-import { evaluateProfileReview } from "../src/profiles/review.js";
+import { validateCompatibility } from "../src/doctor/compatibility.ts";
+import { type PackageCatalog, setPackageCatalogFactory } from "../src/packages/catalog.ts";
+import { planProfileApplication } from "../src/profiles/apply.ts";
+import { applyProfileWithOutcome } from "../src/profiles/execute.ts";
+import { evaluateProfileReview } from "../src/profiles/review.ts";
 import {
   calculateProfileDiagnostics,
   verifyInstalledTargets,
-} from "../src/profiles/runtime-state.js";
-import { normalizeProfile, parseExternalProfile } from "../src/profiles/schema.js";
-import { loadProfileSource } from "../src/profiles/source.js";
+} from "../src/profiles/runtime-state.ts";
+import { normalizeProfile, parseExternalProfile } from "../src/profiles/schema.ts";
+import { loadProfileSource } from "../src/profiles/source.ts";
 import {
   deleteNamedProfile,
   getNamedProfile,
   readProfileStore,
   saveNamedProfile,
-} from "../src/profiles/store.js";
-import { readReloadState } from "../src/utils/reload-state.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+} from "../src/profiles/store.ts";
+import { readReloadState } from "../src/utils/reload-state.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 async function withProfileEnvironment<T>(
   run: (root: string, cache: string) => Promise<T>

@@ -1,10 +1,10 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { type ProfilePlan, planProfileApplication } from "./apply.js";
-import { type ProfilePackageDiagnostic, type ProfilePolicyViolation } from "./compare.js";
-import { formatProfileReviewDetails, type ProfileReview } from "./review.js";
-import { type ExtmgrProfile, parseExternalProfile } from "./schema.js";
-import { type LoadedProfileSource, loadProfileSource } from "./source.js";
+import { type ProfilePlan, planProfileApplication } from "./apply.ts";
+import { type ProfilePackageDiagnostic, type ProfilePolicyViolation } from "./compare.ts";
+import { formatProfileReviewDetails, type ProfileReview } from "./review.ts";
+import { type ExtmgrProfile, parseExternalProfile } from "./schema.ts";
+import { type LoadedProfileSource, loadProfileSource } from "./source.ts";
 import {
   deleteNamedProfile,
   duplicateNamedProfile,
@@ -13,7 +13,7 @@ import {
   readProfileStore,
   renameNamedProfile,
   saveNamedProfile,
-} from "./store.js";
+} from "./store.ts";
 
 export interface ProfileStoreOptions {
   storePath?: string;

@@ -8,9 +8,9 @@ import {
   type ExtensionCommandContext,
   SessionManager,
 } from "@earendil-works/pi-coding-agent";
-import { clearMetadataCacheCommand } from "../src/commands/cache.js";
-import { handleHistorySubcommand, resolveCustomSessionDir } from "../src/commands/history.js";
-import { getSearchCache, setSearchCache } from "../src/packages/discovery.js";
+import { clearMetadataCacheCommand } from "../src/commands/cache.ts";
+import { handleHistorySubcommand, resolveCustomSessionDir } from "../src/commands/history.ts";
+import { getSearchCache, setSearchCache } from "../src/packages/discovery.ts";
 import {
   formatChangeEntry,
   logAutoUpdateConfig,
@@ -18,8 +18,8 @@ import {
   queryGlobalHistory,
   queryPackageTimeline,
   querySessionChanges,
-} from "../src/utils/history.js";
-import { createMockHarness } from "./helpers/mocks.js";
+} from "../src/utils/history.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
 
 void test("clearMetadataCacheCommand clears runtime search cache and records history", async () => {
   setSearchCache({

@@ -4,12 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { getAgentDir } from "@earendil-works/pi-coding-agent";
-import { getInstalledPackages } from "../src/packages/discovery.js";
-import { isPackageSource, normalizePackageSource, parseNpmSource } from "../src/utils/format.js";
-import { getPackageSourceKind, normalizePackageIdentity } from "../src/utils/package-source.js";
-import { getProjectConfigDir } from "../src/utils/pi-paths.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import { getInstalledPackages } from "../src/packages/discovery.ts";
+import { isPackageSource, normalizePackageSource, parseNpmSource } from "../src/utils/format.ts";
+import { getPackageSourceKind, normalizePackageIdentity } from "../src/utils/package-source.ts";
+import { getProjectConfigDir } from "../src/utils/pi-paths.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 void test("getInstalledPackages reads structured package records and keeps project precedence", async () => {
   const restoreCatalog = mockPackageCatalog({
