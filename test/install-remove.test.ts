@@ -4,21 +4,21 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { type ExtensionAPI, type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { listExtensionTrash } from "../src/extensions/trash.js";
+import { listExtensionTrash } from "../src/extensions/trash.ts";
 import {
   clearPackageEntrypointCache,
   discoverPackageExtensionEntrypoints,
-} from "../src/packages/extensions.js";
+} from "../src/packages/extensions.ts";
 import {
   installFromUrl,
   installPackage,
   installPackageLocallyWithOutcome,
   installPackageWithOutcome,
-} from "../src/packages/install.js";
-import { removePackage, updatePackage, updatePackages } from "../src/packages/management.js";
-import { getExtmgrTrashDir } from "../src/utils/pi-paths.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+} from "../src/packages/install.ts";
+import { removePackage, updatePackage, updatePackages } from "../src/packages/management.ts";
+import { getExtmgrTrashDir } from "../src/utils/pi-paths.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 void test("installPackage installs the normalized npm source", async () => {
   const installs: { source: string; scope: "global" | "project" }[] = [];

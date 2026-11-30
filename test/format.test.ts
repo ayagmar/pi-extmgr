@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { formatEntry, truncate } from "../src/utils/format.js";
+import { formatEntry, truncate } from "../src/utils/format.ts";
 
 void test("local extension formatting uses the same textual metadata as Installed rows", () => {
   const line = formatEntry({

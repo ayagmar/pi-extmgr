@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { initTheme } from "@earendil-works/pi-coding-agent";
-import { restorePiTitle, setWorkspaceTitle } from "../src/ui/workspace/title.js";
-import { clearReloadRequired, markReloadRequired } from "../src/utils/reload-state.js";
-import { updateExtmgrStatus } from "../src/utils/status.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import { restorePiTitle, setWorkspaceTitle } from "../src/ui/workspace/title.ts";
+import { clearReloadRequired, markReloadRequired } from "../src/utils/reload-state.ts";
+import { updateExtmgrStatus } from "../src/utils/status.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 initTheme();
 

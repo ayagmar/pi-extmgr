@@ -1,6 +1,6 @@
-import { type NpmPackage } from "../../types/index.js";
-import { normalizePackageSource, parseNpmSource, truncate } from "../../utils/format.js";
-import { getPackageSourceKind } from "../../utils/package-source.js";
+import { type NpmPackage } from "../../types/index.ts";
+import { normalizePackageSource, parseNpmSource, truncate } from "../../utils/format.ts";
+import { getPackageSourceKind } from "../../utils/package-source.ts";
 
 export const COMMUNITY_BROWSE_QUERY = "keywords:pi-package";
 export type RemoteBrowseSource = "community" | "npm";

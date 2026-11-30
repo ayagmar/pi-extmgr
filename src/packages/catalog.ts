@@ -6,15 +6,15 @@ import {
   type ProgressEvent,
   SettingsManager,
 } from "@earendil-works/pi-coding-agent";
-import { type InstalledPackage, type Scope } from "../types/index.js";
+import { type InstalledPackage, type Scope } from "../types/index.ts";
 import {
   normalizePackageIdentity,
   packageSourceString,
   parsePackageNameAndVersion,
-} from "../utils/package-source.js";
-import { getProjectConfigDir } from "../utils/pi-paths.js";
-import { throwIfSettingsErrors } from "../utils/settings-errors.js";
-import { getScopedPackages, isDisabledPackageEntry } from "./package-settings.js";
+} from "../utils/package-source.ts";
+import { getProjectConfigDir } from "../utils/pi-paths.ts";
+import { throwIfSettingsErrors } from "../utils/settings-errors.ts";
+import { getScopedPackages, isDisabledPackageEntry } from "./package-settings.ts";
 
 type PiScope = "user" | "project";
 type ConfiguredPackage = ReturnType<DefaultPackageManager["listConfiguredPackages"]>[number];

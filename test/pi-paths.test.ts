@@ -6,7 +6,7 @@ import {
   displayHomePath,
   getGlobalSettingsLabel,
   getProjectSettingsLabel,
-} from "../src/utils/pi-paths.js";
+} from "../src/utils/pi-paths.ts";
 
 void test("settings labels follow PI_CODING_AGENT_DIR instead of assuming ~/.pi/agent", () => {
   const previous = process.env.PI_CODING_AGENT_DIR;

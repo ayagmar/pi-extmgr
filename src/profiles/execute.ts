@@ -10,46 +10,46 @@ import {
   type PackageSource,
   SettingsManager,
 } from "@earendil-works/pi-coding-agent";
-import { getPackageCatalog } from "../packages/catalog.js";
-import { runTaskWithLoader } from "../ui/async-task.js";
+import { getPackageCatalog } from "../packages/catalog.ts";
+import { runTaskWithLoader } from "../ui/async-task.ts";
 import {
   describeProfilePackage,
   describeProfilePackageChanges,
   describeProfilePackageSettings,
   showProfileDiff,
-} from "../ui/profile-review.js";
-import { hasCustomUI, isProjectTrusted } from "../utils/mode.js";
-import { notify } from "../utils/notify.js";
+} from "../ui/profile-review.ts";
+import { hasCustomUI, isProjectTrusted } from "../utils/mode.ts";
+import { notify } from "../utils/notify.ts";
 import {
   getPackageSourceKind,
   normalizePackageIdentity,
   packageSourceString,
-} from "../utils/package-source.js";
-import { getProjectConfigDir } from "../utils/pi-paths.js";
-import { markReloadRequired } from "../utils/reload-state.js";
-import { throwIfSettingsErrors } from "../utils/settings-errors.js";
-import { confirmAction, confirmReload } from "../utils/ui-helpers.js";
-import { type ProfilePlan } from "./apply.js";
+} from "../utils/package-source.ts";
+import { getProjectConfigDir } from "../utils/pi-paths.ts";
+import { markReloadRequired } from "../utils/reload-state.ts";
+import { throwIfSettingsErrors } from "../utils/settings-errors.ts";
+import { confirmAction, confirmReload } from "../utils/ui-helpers.ts";
+import { type ProfilePlan } from "./apply.ts";
 import {
   evaluateProfileReview,
   formatProfileReviewDetails,
   PROJECT_TRUST_REQUIRED,
   type ProfileReview,
-} from "./review.js";
+} from "./review.ts";
 import {
   calculateProfileDiagnostics,
   profileMutationSource,
   verifyFinalProfile,
   verifyInstalledTargets,
-} from "./runtime-state.js";
+} from "./runtime-state.ts";
 import {
   type ExtmgrProfile,
   getEffectivePackageSource,
   getProfilePackageIdentity,
   type ProfilePackage,
   parseExternalProfile,
-} from "./schema.js";
-import { markProfileRestorePointIncomplete, saveProfileRestorePoint } from "./store.js";
+} from "./schema.ts";
+import { markProfileRestorePointIncomplete, saveProfileRestorePoint } from "./store.ts";
 
 /** Package manager output would corrupt pi's TUI, so it is captured there. */
 function mutationCatalog(ctx: ExtensionCommandContext) {

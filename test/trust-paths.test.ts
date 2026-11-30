@@ -7,11 +7,11 @@ import { CONFIG_DIR_NAME } from "@earendil-works/pi-coding-agent";
 import {
   applyPackageExtensionStateChanges,
   discoverPackageExtensions,
-} from "../src/packages/extensions.js";
-import { getProfileStorePath } from "../src/profiles/store.js";
-import { getExtmgrTrashDir, getProjectConfigDir } from "../src/utils/pi-paths.js";
-import { getReloadRequiredStatePath } from "../src/utils/reload-state.js";
-import { getSavedViewsPath } from "../src/utils/views.js";
+} from "../src/packages/extensions.ts";
+import { getProfileStorePath } from "../src/profiles/store.ts";
+import { getExtmgrTrashDir, getProjectConfigDir } from "../src/utils/pi-paths.ts";
+import { getReloadRequiredStatePath } from "../src/utils/reload-state.ts";
+import { getSavedViewsPath } from "../src/utils/views.ts";
 
 void test("untrusted project package filters are ignored and writes are rejected", async () => {
   const cwd = await mkdtemp(join(tmpdir(), "pi-extmgr-untrusted-"));

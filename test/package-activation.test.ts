@@ -4,20 +4,20 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { DefaultPackageManager, SettingsManager } from "@earendil-works/pi-coding-agent";
-import { applyPackageStateChange } from "../src/packages/activation.js";
-import { getPackageCatalog } from "../src/packages/catalog.js";
-import { applyPackageExtensionStateChanges } from "../src/packages/extensions.js";
-import { movePackageBetweenScopes } from "../src/packages/scopes.js";
-import { applyProfileWithOutcome } from "../src/profiles/execute.js";
-import { getCurrentProfile } from "../src/profiles/runtime-state.js";
-import { parseExternalProfile } from "../src/profiles/schema.js";
-import { readProfileStore, saveNamedProfile } from "../src/profiles/store.js";
-import { handleBulkAction } from "../src/ui/installed/bulk.js";
-import { matchesUnifiedFilter } from "../src/ui/installed/filters.js";
-import { formatPackageState } from "../src/ui/installed/formatting.js";
-import { handlePackageItemAction } from "../src/ui/installed/item-actions.js";
-import { buildUnifiedItems } from "../src/ui/installed/items.js";
-import { createMockHarness } from "./helpers/mocks.js";
+import { applyPackageStateChange } from "../src/packages/activation.ts";
+import { getPackageCatalog } from "../src/packages/catalog.ts";
+import { applyPackageExtensionStateChanges } from "../src/packages/extensions.ts";
+import { movePackageBetweenScopes } from "../src/packages/scopes.ts";
+import { applyProfileWithOutcome } from "../src/profiles/execute.ts";
+import { getCurrentProfile } from "../src/profiles/runtime-state.ts";
+import { parseExternalProfile } from "../src/profiles/schema.ts";
+import { readProfileStore, saveNamedProfile } from "../src/profiles/store.ts";
+import { handleBulkAction } from "../src/ui/installed/bulk.ts";
+import { matchesUnifiedFilter } from "../src/ui/installed/filters.ts";
+import { formatPackageState } from "../src/ui/installed/formatting.ts";
+import { handlePackageItemAction } from "../src/ui/installed/item-actions.ts";
+import { buildUnifiedItems } from "../src/ui/installed/items.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
 
 async function fixture(
   run: (f: { cwd: string; agentDir: string; global: string; project: string }) => Promise<void>

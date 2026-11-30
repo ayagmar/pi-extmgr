@@ -10,11 +10,11 @@ import {
   type ExtensionCommandContext,
   type ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
-import { parseScheduleDuration } from "./duration.js";
-import { fileExists } from "./fs.js";
-import { logWarning } from "./log.js";
-import { normalizePackageIdentity } from "./package-source.js";
-import { getExtmgrCacheDir } from "./pi-paths.js";
+import { parseScheduleDuration } from "./duration.ts";
+import { fileExists } from "./fs.ts";
+import { logWarning } from "./log.ts";
+import { normalizePackageIdentity } from "./package-source.ts";
+import { getExtmgrCacheDir } from "./pi-paths.ts";
 
 export interface AutoUpdateConfig {
   intervalMs: number;

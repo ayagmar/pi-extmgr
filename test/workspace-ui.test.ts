@@ -5,12 +5,12 @@ import { join } from "node:path";
 import test from "node:test";
 import { initTheme } from "@earendil-works/pi-coding-agent";
 import { visibleWidth } from "@earendil-works/pi-tui";
-import { getProfileStorePath, readProfileStore, saveNamedProfile } from "../src/profiles/store.js";
-import { showHealth } from "../src/ui/health.js";
-import { showProfiles } from "../src/ui/profiles.js";
-import { captureCustomComponent } from "./helpers/custom-component.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import { getProfileStorePath, readProfileStore, saveNamedProfile } from "../src/profiles/store.ts";
+import { showHealth } from "../src/ui/health.ts";
+import { showProfiles } from "../src/ui/profiles.ts";
+import { captureCustomComponent } from "./helpers/custom-component.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 initTheme();
 

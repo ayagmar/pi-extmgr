@@ -8,7 +8,7 @@ import {
   getAgentDir,
   SettingsManager,
 } from "@earendil-works/pi-coding-agent";
-import { applyPackageExtensionStateChanges } from "../src/packages/extensions.js";
+import { applyPackageExtensionStateChanges } from "../src/packages/extensions.ts";
 
 for (const { target, enabled } of [
   { target: "enabled", enabled: ["a.ts"] },

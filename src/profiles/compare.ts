@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { getProjectConfigPath } from "../utils/pi-paths.js";
-import { type DiagnosticStatus, type ExtmgrProfile, getEffectivePackageSource } from "./schema.js";
+import { getProjectConfigPath } from "../utils/pi-paths.ts";
+import { type DiagnosticStatus, type ExtmgrProfile, getEffectivePackageSource } from "./schema.ts";
 
 export interface ProfilePolicy {
   allowedScopes?: Array<"global" | "project">;

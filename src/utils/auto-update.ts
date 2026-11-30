@@ -6,13 +6,13 @@ import {
   type ExtensionCommandContext,
   type ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
-import { getPackageCatalog } from "../packages/catalog.js";
-import { parseChoiceByLabel } from "./command.js";
-import { logAutoUpdateConfig } from "./history.js";
-import { logWarning } from "./log.js";
-import { isProjectTrusted } from "./mode.js";
-import { notify } from "./notify.js";
-import { normalizePackageIdentity } from "./package-source.js";
+import { getPackageCatalog } from "../packages/catalog.ts";
+import { parseChoiceByLabel } from "./command.ts";
+import { logAutoUpdateConfig } from "./history.ts";
+import { logWarning } from "./log.ts";
+import { isProjectTrusted } from "./mode.ts";
+import { notify } from "./notify.ts";
+import { normalizePackageIdentity } from "./package-source.ts";
 import {
   type AutoUpdateConfig,
   calculateNextCheck,
@@ -20,8 +20,8 @@ import {
   getScheduleInterval,
   parseDuration,
   saveAutoUpdateConfig,
-} from "./settings.js";
-import { isTimerRunning, startTimer, stopTimer } from "./timer.js";
+} from "./settings.ts";
+import { isTimerRunning, startTimer, stopTimer } from "./timer.ts";
 
 const AUTO_UPDATE_WIZARD_CHOICES = {
   off: "Off",

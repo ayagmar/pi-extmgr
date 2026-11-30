@@ -5,7 +5,7 @@ import {
   type ExtensionCommandContext,
   type ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
-import { notify } from "./notify.js";
+import { notify } from "./notify.ts";
 
 type AnyContext = ExtensionCommandContext | ExtensionContext;
 

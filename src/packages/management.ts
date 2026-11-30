@@ -6,28 +6,28 @@ import {
   type ExtensionCommandContext,
   getAgentDir,
 } from "@earendil-works/pi-coding-agent";
-import { UI } from "../constants.js";
-import { type InstalledPackage, type Scope } from "../types/index.js";
-import { runTaskWithLoader } from "../ui/async-task.js";
-import { showListReport } from "../ui/report.js";
-import { parseChoiceByLabel } from "../utils/command.js";
-import { formatInstalledPackageLabel, normalizePackageSource } from "../utils/format.js";
-import { logPackageRemove, logPackageUpdate } from "../utils/history.js";
-import { isProjectTrusted, requireUI } from "../utils/mode.js";
-import { notify, error as notifyError, success } from "../utils/notify.js";
-import { normalizePackageIdentity } from "../utils/package-source.js";
-import { getProjectConfigDir } from "../utils/pi-paths.js";
-import { getProgressMessage } from "../utils/progress.js";
-import { clearUpdatesAvailable } from "../utils/settings.js";
-import { updateExtmgrStatus } from "../utils/status.js";
-import { confirmAction, confirmReload, showProgress } from "../utils/ui-helpers.js";
-import { getPackageCatalog } from "./catalog.js";
+import { UI } from "../constants.ts";
+import { type InstalledPackage, type Scope } from "../types/index.ts";
+import { runTaskWithLoader } from "../ui/async-task.ts";
+import { showListReport } from "../ui/report.ts";
+import { parseChoiceByLabel } from "../utils/command.ts";
+import { formatInstalledPackageLabel, normalizePackageSource } from "../utils/format.ts";
+import { logPackageRemove, logPackageUpdate } from "../utils/history.ts";
+import { isProjectTrusted, requireUI } from "../utils/mode.ts";
+import { notify, error as notifyError, success } from "../utils/notify.ts";
+import { normalizePackageIdentity } from "../utils/package-source.ts";
+import { getProjectConfigDir } from "../utils/pi-paths.ts";
+import { getProgressMessage } from "../utils/progress.ts";
+import { clearUpdatesAvailable } from "../utils/settings.ts";
+import { updateExtmgrStatus } from "../utils/status.ts";
+import { confirmAction, confirmReload, showProgress } from "../utils/ui-helpers.ts";
+import { getPackageCatalog } from "./catalog.ts";
 import {
   clearSearchCache,
   getInstalledPackages,
   getInstalledPackagesAllScopes,
-} from "./discovery.js";
-import { clearPackageEntrypointCache } from "./extensions.js";
+} from "./discovery.ts";
+import { clearPackageEntrypointCache } from "./extensions.ts";
 
 export interface PackageMutationOutcome {
   reloaded: boolean;

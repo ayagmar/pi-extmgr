@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { findRuntimeConflicts } from "../src/doctor/conflicts.js";
-import { getRuntimeOwners } from "../src/doctor/runtime.js";
+import { findRuntimeConflicts } from "../src/doctor/conflicts.ts";
+import { getRuntimeOwners } from "../src/doctor/runtime.ts";
 
 void test("runtime ownership explorer uses public command and tool metadata", () => {
   const owners = getRuntimeOwners({

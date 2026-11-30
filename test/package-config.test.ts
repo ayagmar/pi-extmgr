@@ -4,15 +4,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { type ExtensionAPI, initTheme } from "@earendil-works/pi-coding-agent";
-import { discoverPackageExtensions } from "../src/packages/extensions.js";
-import { type InstalledPackage, type State } from "../src/types/index.js";
+import { discoverPackageExtensions } from "../src/packages/extensions.ts";
+import { type InstalledPackage, type State } from "../src/types/index.ts";
 import {
   applyPackageExtensionChanges,
   buildPackageConfigRows,
   configurePackageExtensions,
-} from "../src/ui/package-config.js";
-import { captureCustomComponent } from "./helpers/custom-component.js";
-import { createMockHarness } from "./helpers/mocks.js";
+} from "../src/ui/package-config.ts";
+import { captureCustomComponent } from "./helpers/custom-component.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
 
 initTheme();
 

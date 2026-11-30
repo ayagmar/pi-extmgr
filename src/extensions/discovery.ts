@@ -8,27 +8,27 @@
 import { type Dirent } from "node:fs";
 import { lstat, readdir, realpath, rename, stat } from "node:fs/promises";
 import { basename, dirname, join, relative, resolve } from "node:path";
-import { DISABLED_SUFFIX } from "../constants.js";
-import { readPackageManifest } from "../packages/extensions.js";
-import { type ExtensionEntry, type Scope, type State } from "../types/index.js";
-import { fileExists, readSummary } from "../utils/fs.js";
-import { logWarning } from "../utils/log.js";
+import { DISABLED_SUFFIX } from "../constants.ts";
+import { readPackageManifest } from "../packages/extensions.ts";
+import { type ExtensionEntry, type Scope, type State } from "../types/index.ts";
+import { fileExists, readSummary } from "../utils/fs.ts";
+import { logWarning } from "../utils/log.ts";
 import {
   CONFIG_DIR_NAME,
   getExtmgrTrashDir,
   getGlobalExtensionsDir,
   getProjectExtensionsDir,
-} from "../utils/pi-paths.js";
+} from "../utils/pi-paths.ts";
 import {
   isSafeRelativePath,
   normalizeRelativePath,
   resolveRelativePathSelection,
-} from "../utils/relative-path-selection.js";
+} from "../utils/relative-path-selection.ts";
 import {
   planExtensionOverrideCleanup,
   resolveTopLevelExtensionStates,
-} from "./settings-overrides.js";
-import { moveToExtensionTrash, type TrashRecord } from "./trash.js";
+} from "./settings-overrides.ts";
+import { moveToExtensionTrash, type TrashRecord } from "./trash.ts";
 
 interface RootConfig {
   root: string;

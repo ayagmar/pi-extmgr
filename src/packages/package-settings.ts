@@ -1,8 +1,8 @@
 /** Lookups over the package entries of one settings scope. */
 import { type PackageSource, type SettingsManager } from "@earendil-works/pi-coding-agent";
-import { type Scope } from "../types/index.js";
-import { normalizePackageIdentity, packageSourceString } from "../utils/package-source.js";
-import { getAgentDir, getProjectConfigDir } from "../utils/pi-paths.js";
+import { type Scope } from "../types/index.ts";
+import { normalizePackageIdentity, packageSourceString } from "../utils/package-source.ts";
+import { getAgentDir, getProjectConfigDir } from "../utils/pi-paths.ts";
 
 /** Settings key holding the configuration saved by a whole-package disable. */
 export const DISABLED_SNAPSHOT_KEY = "piExtmgrDisabled";

@@ -5,13 +5,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { initTheme } from "@earendil-works/pi-coding-agent";
-import { showInteractive } from "../src/ui/unified.js";
-import { markReloadRequired } from "../src/utils/reload-state.js";
-import { setShowFooterStatus } from "../src/utils/settings.js";
-import { updateExtmgrStatus } from "../src/utils/status.js";
-import { captureCustomComponent } from "./helpers/custom-component.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import { showInteractive } from "../src/ui/unified.ts";
+import { markReloadRequired } from "../src/utils/reload-state.ts";
+import { setShowFooterStatus } from "../src/utils/settings.ts";
+import { updateExtmgrStatus } from "../src/utils/status.ts";
+import { captureCustomComponent } from "./helpers/custom-component.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 initTheme();
 

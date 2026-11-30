@@ -4,16 +4,16 @@ import {
   type ExtensionCommandContext,
   getAgentDir,
 } from "@earendil-works/pi-coding-agent";
-import { showListReport, showReport } from "../ui/report.js";
-import { parseLookbackDuration } from "../utils/duration.js";
+import { showListReport, showReport } from "../ui/report.ts";
+import { parseLookbackDuration } from "../utils/duration.ts";
 import {
   type ChangeAction,
   formatChangeEntry,
   type HistoryFilters,
   queryGlobalHistory,
   querySessionChanges,
-} from "../utils/history.js";
-import { notify } from "../utils/notify.js";
+} from "../utils/history.ts";
+import { notify } from "../utils/notify.ts";
 
 export const HISTORY_ACTIONS: readonly ChangeAction[] = [
   "extension_toggle",

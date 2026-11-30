@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { dirname, isAbsolute, relative } from "node:path";
 import test from "node:test";
 import { getAgentDir } from "@earendil-works/pi-coding-agent";
-import { getExtmgrCacheDir } from "../src/utils/pi-paths.js";
+import { getExtmgrCacheDir } from "../src/utils/pi-paths.ts";
 
 function isInside(parent: string, child: string): boolean {
   const candidate = relative(parent, child);

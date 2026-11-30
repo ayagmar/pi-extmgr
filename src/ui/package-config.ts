@@ -17,22 +17,22 @@ import {
   Spacer,
   Text,
 } from "@earendil-works/pi-tui";
-import { UI } from "../constants.js";
+import { UI } from "../constants.ts";
 import {
   applyPackageExtensionStateChanges,
   discoverPackageExtensions,
   validatePackageExtensionSettings,
-} from "../packages/extensions.js";
-import { type InstalledPackage, type PackageExtensionEntry, type State } from "../types/index.js";
-import { fileExists } from "../utils/fs.js";
-import { logExtensionToggle } from "../utils/history.js";
-import { activeKeyHint } from "../utils/key-hints.js";
-import { isProjectTrusted, requireCustomUI, runCustomUI } from "../utils/mode.js";
-import { notify } from "../utils/notify.js";
-import { getSettingsListSelectedIndex } from "../utils/settings-list.js";
-import { confirmReload } from "../utils/ui-helpers.js";
-import { runTaskWithLoader } from "./async-task.js";
-import { getChangeMarker, getStatusIcon } from "./theme.js";
+} from "../packages/extensions.ts";
+import { type InstalledPackage, type PackageExtensionEntry, type State } from "../types/index.ts";
+import { fileExists } from "../utils/fs.ts";
+import { logExtensionToggle } from "../utils/history.ts";
+import { activeKeyHint } from "../utils/key-hints.ts";
+import { isProjectTrusted, requireCustomUI, runCustomUI } from "../utils/mode.ts";
+import { notify } from "../utils/notify.ts";
+import { getSettingsListSelectedIndex } from "../utils/settings-list.ts";
+import { confirmReload } from "../utils/ui-helpers.ts";
+import { runTaskWithLoader } from "./async-task.ts";
+import { getChangeMarker, getStatusIcon } from "./theme.ts";
 
 export interface PackageConfigRow {
   id: string;

@@ -13,7 +13,7 @@ import {
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import test from "node:test";
-import { discoverExtensions, setExtensionState } from "../src/extensions/discovery.js";
+import { discoverExtensions, setExtensionState } from "../src/extensions/discovery.ts";
 
 void test("setExtensionState preserves existing rename destinations", async () => {
   const cwd = await mkdtemp(join(tmpdir(), "pi-extmgr-state-"));

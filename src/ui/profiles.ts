@@ -6,7 +6,7 @@ import {
   getAgentDir,
 } from "@earendil-works/pi-coding-agent";
 import { Container, type SelectItem, SelectList, Spacer, Text } from "@earendil-works/pi-tui";
-import { formatPlan, reviewAndApplyProfileWithOutcome } from "../profiles/execute.js";
+import { formatPlan, reviewAndApplyProfileWithOutcome } from "../profiles/execute.ts";
 import {
   buildProfileImportReview,
   deleteProfile,
@@ -15,21 +15,21 @@ import {
   listProfiles,
   prepareProfileImport,
   saveProfile,
-} from "../profiles/management.js";
-import { evaluateProfileReview, formatProfileReviewDetails } from "../profiles/review.js";
-import { getCurrentProfile } from "../profiles/runtime-state.js";
-import { type ExtmgrProfile } from "../profiles/schema.js";
-import { activeKeyHint } from "../utils/key-hints.js";
-import { requireCustomUI, runCustomUI } from "../utils/mode.js";
-import { notify } from "../utils/notify.js";
-import { confirmAction } from "../utils/ui-helpers.js";
-import { showReport } from "./report.js";
+} from "../profiles/management.ts";
+import { evaluateProfileReview, formatProfileReviewDetails } from "../profiles/review.ts";
+import { getCurrentProfile } from "../profiles/runtime-state.ts";
+import { type ExtmgrProfile } from "../profiles/schema.ts";
+import { activeKeyHint } from "../utils/key-hints.ts";
+import { requireCustomUI, runCustomUI } from "../utils/mode.ts";
+import { notify } from "../utils/notify.ts";
+import { confirmAction } from "../utils/ui-helpers.ts";
+import { showReport } from "./report.ts";
 import {
   buildWorkspaceNavigation,
   matchWorkspaceNavigation,
   type WorkspaceExit,
-} from "./workspace/navigation.js";
-import { setWorkspaceTitle } from "./workspace/title.js";
+} from "./workspace/navigation.ts";
+import { setWorkspaceTitle } from "./workspace/title.ts";
 
 const SAVE_PROFILE = "__save_current__";
 const IMPORT_PROFILE = "__import_profile__";

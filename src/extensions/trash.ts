@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { fileExists } from "../utils/fs.js";
+import { fileExists } from "../utils/fs.ts";
 
 export interface TrashRecord {
   originalPath: string;

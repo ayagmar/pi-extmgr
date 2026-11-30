@@ -3,11 +3,11 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { planProfileApplication } from "../src/profiles/apply.js";
-import { loadProjectProfilePolicy, validateProfilePolicy } from "../src/profiles/compare.js";
-import { duplicateProfile, renameProfile, saveProfile } from "../src/profiles/management.js";
-import { getEffectivePackageSource, normalizeProfile } from "../src/profiles/schema.js";
-import { deleteNamedProfile, readProfileStore, saveNamedProfile } from "../src/profiles/store.js";
+import { planProfileApplication } from "../src/profiles/apply.ts";
+import { loadProjectProfilePolicy, validateProfilePolicy } from "../src/profiles/compare.ts";
+import { duplicateProfile, renameProfile, saveProfile } from "../src/profiles/management.ts";
+import { getEffectivePackageSource, normalizeProfile } from "../src/profiles/schema.ts";
+import { deleteNamedProfile, readProfileStore, saveNamedProfile } from "../src/profiles/store.ts";
 
 void test("profile planning reports additions and removals across scopes", () => {
   const current = normalizeProfile({

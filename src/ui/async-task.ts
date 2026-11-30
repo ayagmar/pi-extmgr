@@ -13,8 +13,8 @@ import {
   Text,
   type TUI,
 } from "@earendil-works/pi-tui";
-import { activeKeyHint } from "../utils/key-hints.js";
-import { hasCustomUI } from "../utils/mode.js";
+import { activeKeyHint } from "../utils/key-hints.ts";
+import { hasCustomUI } from "../utils/mode.ts";
 
 type AnyContext = ExtensionCommandContext | ExtensionContext;
 

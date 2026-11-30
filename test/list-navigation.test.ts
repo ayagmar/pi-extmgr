@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getCenteredVisibleRange, moveListSelection } from "../src/ui/list-navigation.js";
+import { getCenteredVisibleRange, moveListSelection } from "../src/ui/list-navigation.ts";
 
 void test("list navigation wraps arrow movement and clamps page movement", () => {
   assert.equal(moveListSelection(0, -1, 4, { wrap: true }), 3);

@@ -9,8 +9,8 @@ import {
   getAgentDir,
   SettingsManager,
 } from "@earendil-works/pi-coding-agent";
-import { getPackageCatalog, suppressPackageManagerOutput } from "../src/packages/catalog.js";
-import { comparePackageScopes, movePackageBetweenScopes } from "../src/packages/scopes.js";
+import { getPackageCatalog, suppressPackageManagerOutput } from "../src/packages/catalog.ts";
+import { comparePackageScopes, movePackageBetweenScopes } from "../src/packages/scopes.ts";
 
 void test("TUI output shim drains captured streams and preserves child errors", async () => {
   const events: string[] = [];

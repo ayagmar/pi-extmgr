@@ -4,12 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { initTheme } from "@earendil-works/pi-coding-agent";
-import { handleProfileSubcommand } from "../src/commands/profile.js";
-import { getProfileStorePath, saveNamedProfile } from "../src/profiles/store.js";
-import { showProfiles } from "../src/ui/profiles.js";
-import { captureCustomComponent } from "./helpers/custom-component.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import { handleProfileSubcommand } from "../src/commands/profile.ts";
+import { getProfileStorePath, saveNamedProfile } from "../src/profiles/store.ts";
+import { showProfiles } from "../src/ui/profiles.ts";
+import { captureCustomComponent } from "./helpers/custom-component.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 initTheme();
 

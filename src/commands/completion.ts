@@ -1,6 +1,6 @@
 import { getAgentDir, SettingsManager } from "@earendil-works/pi-coding-agent";
-import { getProfileStorePath, readProfileStore } from "../profiles/store.js";
-import { packageSourceString } from "../utils/package-source.js";
+import { getProfileStorePath, readProfileStore } from "../profiles/store.ts";
+import { packageSourceString } from "../utils/package-source.ts";
 
 export interface LocalCompletionIndex {
   installedPackages: string[];

@@ -11,8 +11,8 @@ import {
   type ExtensionCommandContext,
 } from "@earendil-works/pi-coding-agent";
 import { Container, Spacer, Text } from "@earendil-works/pi-tui";
-import { PAGE_SIZE, UI } from "../constants.js";
-import { getRemotePackageBadges } from "../packages/badges.js";
+import { PAGE_SIZE, UI } from "../constants.ts";
+import { getRemotePackageBadges } from "../packages/badges.ts";
 import {
   addWeeklyDownloadsToSearchPage,
   clearSearchCache,
@@ -21,21 +21,21 @@ import {
   hydrateSearchCache,
   isCacheValid,
   searchNpmPackages,
-} from "../packages/discovery.js";
+} from "../packages/discovery.ts";
 import {
   installPackageLocallyWithOutcome,
   installPackageWithOutcome,
-} from "../packages/install.js";
-import { type BrowseAction, type NpmPackage } from "../types/index.js";
-import { getKnownUpdates } from "../utils/auto-update.js";
-import { parseChoiceByLabel, splitCommandArgs } from "../utils/command.js";
-import { parseNpmSource, truncate } from "../utils/format.js";
-import { requireCustomUI, runCustomUI } from "../utils/mode.js";
-import { notify } from "../utils/notify.js";
-import { getGlobalSettingsLabel, getProjectSettingsLabel } from "../utils/pi-paths.js";
-import { runTaskWithLoader } from "./async-task.js";
-import { RemotePackageBrowser } from "./discover/browser.js";
-import { buildPackageInfoText, packageInfoCache } from "./discover/metadata.js";
+} from "../packages/install.ts";
+import { type BrowseAction, type NpmPackage } from "../types/index.ts";
+import { getKnownUpdates } from "../utils/auto-update.ts";
+import { parseChoiceByLabel, splitCommandArgs } from "../utils/command.ts";
+import { parseNpmSource, truncate } from "../utils/format.ts";
+import { requireCustomUI, runCustomUI } from "../utils/mode.ts";
+import { notify } from "../utils/notify.ts";
+import { getGlobalSettingsLabel, getProjectSettingsLabel } from "../utils/pi-paths.ts";
+import { runTaskWithLoader } from "./async-task.ts";
+import { RemotePackageBrowser } from "./discover/browser.ts";
+import { buildPackageInfoText, packageInfoCache } from "./discover/metadata.ts";
 import {
   COMMUNITY_BROWSE_QUERY,
   createCommunityBrowsePlan,
@@ -44,10 +44,10 @@ import {
   type RemoteBrowseQueryPlan,
   type RemoteBrowseSource,
   resolveRemoteBrowseSource,
-} from "./discover/query.js";
-import { showReport } from "./report.js";
-import { runAuxWorkspaceScreens } from "./workspace/router.js";
-import { setWorkspaceTitle } from "./workspace/title.js";
+} from "./discover/query.ts";
+import { showReport } from "./report.ts";
+import { runAuxWorkspaceScreens } from "./workspace/router.ts";
+import { setWorkspaceTitle } from "./workspace/title.ts";
 
 const REMOTE_MENU_CHOICES = {
   browse: "Browse community packages",

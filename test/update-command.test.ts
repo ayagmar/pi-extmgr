@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { handleUpdateSubcommand } from "../src/commands/update.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+import { handleUpdateSubcommand } from "../src/commands/update.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 void test("update --preview reports updates without mutating packages", async () => {
   let updates = 0;

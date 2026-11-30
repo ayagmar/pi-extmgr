@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { readReloadState } from "../src/utils/reload-state.js";
-import { confirmReload, reloadNow, wasContextReloaded } from "../src/utils/ui-helpers.js";
+import { readReloadState } from "../src/utils/reload-state.ts";
+import { confirmReload, reloadNow, wasContextReloaded } from "../src/utils/ui-helpers.ts";
 
 /** A command context that pi retires (every access throws) once reload() runs. */
 function retiringContext(overrides: Record<string, unknown> = {}): ExtensionCommandContext {

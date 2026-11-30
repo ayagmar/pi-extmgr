@@ -1,6 +1,6 @@
 import { type ExtensionAPI, type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { type InstallScope, installPackage } from "../packages/install.js";
-import { notify } from "../utils/notify.js";
+import { type InstallScope, installPackage } from "../packages/install.ts";
+import { notify } from "../utils/notify.ts";
 
 export const INSTALL_USAGE = "Usage: /extensions install <source> [--project|--global]";
 

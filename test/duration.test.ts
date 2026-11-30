@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseLookbackDuration, parseScheduleDuration } from "../src/utils/duration.js";
+import { parseLookbackDuration, parseScheduleDuration } from "../src/utils/duration.ts";
 
 void test("parseScheduleDuration only accepts schedule-safe units", () => {
   assert.deepEqual(parseScheduleDuration("1h"), {

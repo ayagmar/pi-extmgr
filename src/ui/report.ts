@@ -21,9 +21,9 @@ import {
   truncateToWidth,
   wrapTextWithAnsi,
 } from "@earendil-works/pi-tui";
-import { activeKeyHint } from "../utils/key-hints.js";
-import { hasCustomUI } from "../utils/mode.js";
-import { type NotifyLevel, notify } from "../utils/notify.js";
+import { activeKeyHint } from "../utils/key-hints.ts";
+import { hasCustomUI } from "../utils/mode.ts";
+import { type NotifyLevel, notify } from "../utils/notify.ts";
 
 type AnyContext = ExtensionCommandContext | ExtensionContext;
 

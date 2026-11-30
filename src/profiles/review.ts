@@ -3,16 +3,16 @@ import {
   type ExtensionCommandContext,
   getAgentDir,
 } from "@earendil-works/pi-coding-agent";
-import { isProjectTrusted } from "../utils/mode.js";
-import { type ProfilePlan, planProfileApplication } from "./apply.js";
+import { isProjectTrusted } from "../utils/mode.ts";
+import { type ProfilePlan, planProfileApplication } from "./apply.ts";
 import {
   loadProjectProfilePolicy,
   type ProfilePackageDiagnostic,
   type ProfilePolicyViolation,
   validateProfilePolicy,
-} from "./compare.js";
-import { calculateProfileDiagnostics } from "./runtime-state.js";
-import { type ExtmgrProfile } from "./schema.js";
+} from "./compare.ts";
+import { calculateProfileDiagnostics } from "./runtime-state.ts";
+import { type ExtmgrProfile } from "./schema.ts";
 
 export const PROJECT_TRUST_REQUIRED =
   "Project-scoped profile packages require a trusted project. Trust this project in pi first.";

@@ -1,5 +1,5 @@
 import { open, rm } from "node:fs/promises";
-import { createAbortError as abortError } from "./abort.js";
+import { createAbortError as abortError } from "./abort.ts";
 
 export const MAX_COMPRESSED_DOWNLOAD_BYTES = 50 * 1024 * 1024;
 const MAX_METADATA_RESPONSE_BYTES = 5 * 1024 * 1024;

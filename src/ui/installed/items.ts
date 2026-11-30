@@ -1,5 +1,5 @@
 /** Pure helpers that build and interrogate the unified Installed item list. */
-import { type discoverExtensions } from "../../extensions/discovery.js";
+import { type discoverExtensions } from "../../extensions/discovery.ts";
 import {
   type InstalledPackage,
   type LocalUnifiedItem,
@@ -7,10 +7,10 @@ import {
   type PackageExtensionStateSummary,
   type State,
   type UnifiedItem,
-} from "../../types/index.js";
-import { normalizePackageIdentity } from "../../utils/package-source.js";
-import { normalizePathIdentity } from "../../utils/path-identity.js";
-import { CONFIG_DIR_NAME } from "../../utils/pi-paths.js";
+} from "../../types/index.ts";
+import { normalizePackageIdentity } from "../../utils/package-source.ts";
+import { normalizePathIdentity } from "../../utils/path-identity.ts";
+import { CONFIG_DIR_NAME } from "../../utils/pi-paths.ts";
 
 function getPackageExtensionSummaryKey(scope: string, source: string): string {
   return `${scope}\0${source}`;

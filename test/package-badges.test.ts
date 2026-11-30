@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getRemotePackageBadges } from "../src/packages/badges.js";
+import { getRemotePackageBadges } from "../src/packages/badges.ts";
 
 void test("remote package badges distinguish installed and update states", () => {
   const badges = getRemotePackageBadges({ name: "demo" }, new Set(["demo"]), new Set(["demo"]));

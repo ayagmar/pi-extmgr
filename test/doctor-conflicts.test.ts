@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { findRuntimeConflicts } from "../src/doctor/conflicts.js";
+import { findRuntimeConflicts } from "../src/doctor/conflicts.ts";
 
 void test("runtime conflict detection reports same names owned by different sources", () => {
   const conflicts = findRuntimeConflicts([

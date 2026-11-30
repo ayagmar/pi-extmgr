@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { initTheme } from "@earendil-works/pi-coding-agent";
 import { visibleWidth } from "@earendil-works/pi-tui";
-import { runTaskWithLoader } from "../src/ui/async-task.js";
-import { showListReport, showReport } from "../src/ui/report.js";
-import { formatKey } from "../src/utils/key-hints.js";
-import { captureCustomComponent } from "./helpers/custom-component.js";
-import { createMockHarness } from "./helpers/mocks.js";
+import { runTaskWithLoader } from "../src/ui/async-task.ts";
+import { showListReport, showReport } from "../src/ui/report.ts";
+import { formatKey } from "../src/utils/key-hints.ts";
+import { captureCustomComponent } from "./helpers/custom-component.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
 
 initTheme();
 

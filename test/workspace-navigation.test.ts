@@ -5,7 +5,7 @@ import { visibleWidth } from "@earendil-works/pi-tui";
 import {
   buildWorkspaceNavigation,
   matchWorkspaceNavigation,
-} from "../src/ui/workspace/navigation.js";
+} from "../src/ui/workspace/navigation.ts";
 
 initTheme();
 

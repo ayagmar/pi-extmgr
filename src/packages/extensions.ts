@@ -11,21 +11,21 @@ import {
   type PackageExtensionEntry,
   type Scope,
   type State,
-} from "../types/index.js";
-import { fileExists, readSummary } from "../utils/fs.js";
-import { normalizeConfiguredPackageSource } from "../utils/package-source.js";
+} from "../types/index.ts";
+import { fileExists, readSummary } from "../utils/fs.ts";
+import { normalizeConfiguredPackageSource } from "../utils/package-source.ts";
 import {
   matchesFilterPattern,
   normalizeRelativePath,
   resolveRelativePathSelection,
-} from "../utils/relative-path-selection.js";
-import { throwIfSettingsErrors } from "../utils/settings-errors.js";
-import { resolveConfiguredPackageExtensions, resourcesForPackage } from "./extension-resolution.js";
+} from "../utils/relative-path-selection.ts";
+import { throwIfSettingsErrors } from "../utils/settings-errors.ts";
+import { resolveConfiguredPackageExtensions, resourcesForPackage } from "./extension-resolution.ts";
 import {
   findConfiguredPackageIndex,
   getScopedPackages,
   isDisabledPackageEntry,
-} from "./package-settings.js";
+} from "./package-settings.ts";
 
 interface PackageSettingsObject {
   source: string;

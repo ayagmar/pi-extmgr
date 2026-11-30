@@ -7,9 +7,9 @@ import { VERSION } from "@earendil-works/pi-coding-agent";
 import {
   inspectInstalledPackageCompatibility,
   validateCompatibility,
-} from "../src/doctor/compatibility.js";
-import { buildPackageInfoText, clearRemotePackageInfoCache } from "../src/ui/discover/metadata.js";
-import { createMockHarness } from "./helpers/mocks.js";
+} from "../src/doctor/compatibility.ts";
+import { buildPackageInfoText, clearRemotePackageInfoCache } from "../src/ui/discover/metadata.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
 
 void test("compatibility diagnostics reject packages requiring newer runtimes", () => {
   const diagnostic = validateCompatibility({

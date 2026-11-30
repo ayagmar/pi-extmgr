@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { initTheme } from "@earendil-works/pi-coding-agent";
-import { clearSearchCache, setSearchCache } from "../src/packages/discovery.js";
-import { browseRemotePackages } from "../src/ui/remote.js";
-import { showInteractive } from "../src/ui/unified.js";
-import { captureCustomComponent } from "./helpers/custom-component.js";
-import { createMockHarness } from "./helpers/mocks.js";
+import { clearSearchCache, setSearchCache } from "../src/packages/discovery.ts";
+import { browseRemotePackages } from "../src/ui/remote.ts";
+import { showInteractive } from "../src/ui/unified.ts";
+import { captureCustomComponent } from "./helpers/custom-component.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
 
 initTheme();
 
@@ -194,7 +194,7 @@ void test("Tab routes Profiles to Health without dropping back to the caller", a
 });
 
 void test("Tab navigation works during search while ordinary characters stay typeable", async () => {
-  const { UnifiedManagerBrowser } = await import("../src/ui/installed/browser.js");
+  const { UnifiedManagerBrowser } = await import("../src/ui/installed/browser.ts");
   const theme = {
     fg: (_name: string, text: string) => text,
     bg: (_name: string, text: string) => text,

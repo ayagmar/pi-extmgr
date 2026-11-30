@@ -1,10 +1,10 @@
 /** Filtering and search scoring for Installed workspace items. */
 import { fuzzyMatch } from "@earendil-works/pi-tui";
-import { type State, type UnifiedItem } from "../../types/index.js";
-import { getPackageSourceKind } from "../../utils/package-source.js";
-import { compactDisplayPath, formatPackageState } from "./formatting.js";
-import { getCurrentUnifiedItemState, getLocalItemCurrentPath } from "./items.js";
-import { type UnifiedFilter } from "./state.js";
+import { type State, type UnifiedItem } from "../../types/index.ts";
+import { getPackageSourceKind } from "../../utils/package-source.ts";
+import { compactDisplayPath, formatPackageState } from "./formatting.ts";
+import { getCurrentUnifiedItemState, getLocalItemCurrentPath } from "./items.ts";
+import { type UnifiedFilter } from "./state.ts";
 
 export function matchesUnifiedFilter(
   item: UnifiedItem,

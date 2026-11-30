@@ -1,9 +1,9 @@
 /** Summary/stats line for the Installed workspace header. */
 import { type Theme } from "@earendil-works/pi-coding-agent";
-import { type State, type UnifiedItem } from "../../types/index.js";
-import { getPendingToggleChangeCount } from "../footer.js";
-import { getCurrentUnifiedItemState } from "./items.js";
-import { type UnifiedFilter } from "./state.js";
+import { type State, type UnifiedItem } from "../../types/index.ts";
+import { getPendingToggleChangeCount } from "../footer.ts";
+import { getCurrentUnifiedItemState } from "./items.ts";
+import { type UnifiedFilter } from "./state.ts";
 
 export function buildManagerSummary(
   items: UnifiedItem[],

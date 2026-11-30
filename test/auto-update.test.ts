@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { type ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import extensionsManager from "../src/index.js";
-import { setPackageCatalogFactory } from "../src/packages/catalog.js";
+import extensionsManager from "../src/index.ts";
+import { setPackageCatalogFactory } from "../src/packages/catalog.ts";
 import {
   checkForUpdates,
   enableAutoUpdate,
@@ -14,10 +14,10 @@ import {
   refreshKnownUpdates,
   startAutoUpdateTimer,
   stopAutoUpdateTimer,
-} from "../src/utils/auto-update.js";
-import { parseDuration } from "../src/utils/settings.js";
-import { createMockHarness } from "./helpers/mocks.js";
-import { mockPackageCatalog } from "./helpers/package-catalog.js";
+} from "../src/utils/auto-update.ts";
+import { parseDuration } from "../src/utils/settings.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
+import { mockPackageCatalog } from "./helpers/package-catalog.ts";
 
 void test("refreshKnownUpdates clears stale markers after an external package update", async () => {
   const restoreCatalog = mockPackageCatalog({

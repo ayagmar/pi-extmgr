@@ -3,7 +3,7 @@ import test from "node:test";
 import {
   isSafeRelativePath,
   resolveRelativePathSelection,
-} from "../src/utils/relative-path-selection.js";
+} from "../src/utils/relative-path-selection.ts";
 
 void test("isSafeRelativePath rejects Windows absolute and UNC paths", () => {
   assert.equal(isSafeRelativePath("C:/repo/extensions/index.ts"), false);

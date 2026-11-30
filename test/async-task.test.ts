@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { RequestGeneration, runTaskWithLoader } from "../src/ui/async-task.js";
+import { RequestGeneration, runTaskWithLoader } from "../src/ui/async-task.ts";
 
 void test("runTaskWithLoader falls back to running the task when custom UI degrades", async () => {
   let runs = 0;

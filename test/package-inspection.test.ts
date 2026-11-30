@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { inspectPackageMetadata } from "../src/packages/inspection.js";
+import { inspectPackageMetadata } from "../src/packages/inspection.ts";
 
 void test("package metadata inspection reports dependencies and unknown trust safely", () => {
   const inspection = inspectPackageMetadata({

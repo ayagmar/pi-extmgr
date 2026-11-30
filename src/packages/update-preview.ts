@@ -1,6 +1,6 @@
-import { type InstalledPackage } from "../types/index.js";
-import { normalizePackageIdentity } from "../utils/package-source.js";
-import { type AvailablePackageUpdate } from "./catalog.js";
+import { type InstalledPackage } from "../types/index.ts";
+import { normalizePackageIdentity } from "../utils/package-source.ts";
+import { type AvailablePackageUpdate } from "./catalog.ts";
 
 export interface PackageUpdatePreview {
   source: string;

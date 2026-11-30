@@ -1,17 +1,17 @@
 import { type ExtensionCommandContext, getAgentDir } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
-import { planProfileApplication } from "../profiles/apply.js";
-import { type ProfilePolicyViolation } from "../profiles/compare.js";
-import { type ProfileReview } from "../profiles/review.js";
+import { planProfileApplication } from "../profiles/apply.ts";
+import { type ProfilePolicyViolation } from "../profiles/compare.ts";
+import { type ProfileReview } from "../profiles/review.ts";
 import {
   type ExtmgrProfile,
   getEffectivePackageSource,
   inferPackageResolution,
   type ProfilePackage,
-} from "../profiles/schema.js";
-import { activeKeyHint } from "../utils/key-hints.js";
-import { runCustomUI } from "../utils/mode.js";
-import { composeColumns, TWO_PANE_MIN_WIDTH } from "./layout.js";
+} from "../profiles/schema.ts";
+import { activeKeyHint } from "../utils/key-hints.ts";
+import { runCustomUI } from "../utils/mode.ts";
+import { composeColumns, TWO_PANE_MIN_WIDTH } from "./layout.ts";
 
 function effectiveResolution(pkg: ProfilePackage): string {
   return pkg.resolution ?? inferPackageResolution(pkg);

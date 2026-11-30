@@ -1,15 +1,15 @@
 /** Reversible, scope-local suspension of all resources from a configured package. */
 import { type PackageSource, SettingsManager } from "@earendil-works/pi-coding-agent";
-import { type PackageUnifiedItem, type Scope, type State } from "../types/index.js";
-import { getAgentDir } from "../utils/pi-paths.js";
-import { throwIfSettingsErrors } from "../utils/settings-errors.js";
-import { applyPackageExtensionStateChanges } from "./extensions.js";
+import { type PackageUnifiedItem, type Scope, type State } from "../types/index.ts";
+import { getAgentDir } from "../utils/pi-paths.ts";
+import { throwIfSettingsErrors } from "../utils/settings-errors.ts";
+import { applyPackageExtensionStateChanges } from "./extensions.ts";
 import {
   DISABLED_SNAPSHOT_KEY,
   findConfiguredPackageIndex,
   getScopedPackages,
   isDisabledPackageEntry,
-} from "./package-settings.js";
+} from "./package-settings.ts";
 
 const RESOURCE_FIELDS = ["extensions", "skills", "prompts", "themes"] as const;
 const CONTROLLED_FIELDS = [...RESOURCE_FIELDS, "autoload"] as const;

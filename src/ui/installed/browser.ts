@@ -8,26 +8,26 @@ import {
   truncateToWidth,
   wrapTextWithAnsi,
 } from "@earendil-works/pi-tui";
-import { type State, type UnifiedAction, type UnifiedItem } from "../../types/index.js";
-import { formatBytes } from "../../utils/format.js";
-import { getPackageSourceKind } from "../../utils/package-source.js";
-import { composeColumns, TWO_PANE_MIN_WIDTH } from "../layout.js";
-import { getCenteredVisibleRange, moveListSelection } from "../list-navigation.js";
-import { getStatusIcon } from "../theme.js";
-import { matchWorkspaceNavigation } from "../workspace/navigation.js";
-import { matchesUnifiedFilter, searchUnifiedItems } from "./filters.js";
+import { type State, type UnifiedAction, type UnifiedItem } from "../../types/index.ts";
+import { formatBytes } from "../../utils/format.ts";
+import { getPackageSourceKind } from "../../utils/package-source.ts";
+import { composeColumns, TWO_PANE_MIN_WIDTH } from "../layout.ts";
+import { getCenteredVisibleRange, moveListSelection } from "../list-navigation.ts";
+import { getStatusIcon } from "../theme.ts";
+import { matchWorkspaceNavigation } from "../workspace/navigation.ts";
+import { matchesUnifiedFilter, searchUnifiedItems } from "./filters.ts";
 import {
   compactDisplayPath,
   formatPackageExtensionState,
   formatUnifiedItemDescription,
   formatUnifiedItemLabel,
-} from "./formatting.js";
-import { getCurrentUnifiedItemState, getLocalItemCurrentPath } from "./items.js";
+} from "./formatting.ts";
+import { getCurrentUnifiedItemState, getLocalItemCurrentPath } from "./items.ts";
 import {
   UNIFIED_FILTER_OPTIONS,
   type UnifiedFilter,
   type UnifiedManagerViewState,
-} from "./state.js";
+} from "./state.ts";
 
 export class UnifiedManagerBrowser implements Focusable {
   private readonly searchInput = new Input();

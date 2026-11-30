@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { tokenizeArgs } from "../src/utils/command.js";
+import { tokenizeArgs } from "../src/utils/command.ts";
 
 void test("tokenizeArgs preserves legacy whitespace splitting", () => {
   assert.deepEqual(tokenizeArgs("install npm:pi-extmgr --project"), [

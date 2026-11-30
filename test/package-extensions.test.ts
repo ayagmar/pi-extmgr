@@ -8,8 +8,8 @@ import {
   clearPackageEntrypointCache,
   discoverPackageExtensionEntrypoints,
   discoverPackageExtensions,
-} from "../src/packages/extensions.js";
-import { type InstalledPackage } from "../src/types/index.js";
+} from "../src/packages/extensions.ts";
+import { type InstalledPackage } from "../src/types/index.ts";
 
 /** Toggle one package extension entrypoint the way the configure panel does. */
 function setPackageExtensionState(

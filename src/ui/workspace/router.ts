@@ -6,9 +6,9 @@
  * the user asked for so the caller can resume or hand off its own loop.
  */
 import { type ExtensionAPI, type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { type WorkspaceScreen } from "../../types/index.js";
-import { showHealth } from "../health.js";
-import { showProfiles } from "../profiles.js";
+import { type WorkspaceScreen } from "../../types/index.ts";
+import { showHealth } from "../health.ts";
+import { showProfiles } from "../profiles.ts";
 
 export type AuxWorkspaceScreen = Extract<WorkspaceScreen, "profiles" | "health">;
 export type PrimaryWorkspaceScreen = Exclude<WorkspaceScreen, AuxWorkspaceScreen>;

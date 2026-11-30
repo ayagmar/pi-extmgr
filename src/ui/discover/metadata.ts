@@ -4,14 +4,14 @@ import {
   type ExtensionCommandContext,
   VERSION,
 } from "@earendil-works/pi-coding-agent";
-import { CACHE_LIMITS, TIMEOUTS } from "../../constants.js";
-import { validateCompatibility } from "../../doctor/compatibility.js";
-import { fetchNpmWeeklyDownloads } from "../../packages/discovery.js";
-import { inspectPackageMetadata } from "../../packages/inspection.js";
-import { createAbortError, throwIfAborted } from "../../utils/abort.js";
-import { formatBytes } from "../../utils/format.js";
-import { execNpm } from "../../utils/npm-exec.js";
-import { RequestGeneration } from "../async-task.js";
+import { CACHE_LIMITS, TIMEOUTS } from "../../constants.ts";
+import { validateCompatibility } from "../../doctor/compatibility.ts";
+import { fetchNpmWeeklyDownloads } from "../../packages/discovery.ts";
+import { inspectPackageMetadata } from "../../packages/inspection.ts";
+import { createAbortError, throwIfAborted } from "../../utils/abort.ts";
+import { formatBytes } from "../../utils/format.ts";
+import { execNpm } from "../../utils/npm-exec.ts";
+import { RequestGeneration } from "../async-task.ts";
 
 interface PackageInfoCacheEntry {
   timestamp: number;

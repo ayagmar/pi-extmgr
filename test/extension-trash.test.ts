@@ -3,16 +3,16 @@ import { lstat, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { handleTrashSubcommand } from "../src/commands/trash.js";
-import { discoverExtensions, removeLocalExtension } from "../src/extensions/discovery.js";
+import { handleTrashSubcommand } from "../src/commands/trash.ts";
+import { discoverExtensions, removeLocalExtension } from "../src/extensions/discovery.ts";
 import {
   listExtensionTrash,
   movePath,
   moveToExtensionTrash,
   purgeExtensionTrash,
   undoExtensionTrash,
-} from "../src/extensions/trash.js";
-import { createMockHarness } from "./helpers/mocks.js";
+} from "../src/extensions/trash.ts";
+import { createMockHarness } from "./helpers/mocks.ts";
 
 void test("removeLocalExtension moves files to trash and exposes undo", async () => {
   const home = await mkdtemp(join(tmpdir(), "pi-extmgr-trash-home-"));

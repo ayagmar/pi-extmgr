@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { open } from "node:fs/promises";
 import { resolve } from "node:path";
-import { fetchBoundedBytes, MAX_PROFILE_BYTES } from "../utils/network.js";
+import { fetchBoundedBytes, MAX_PROFILE_BYTES } from "../utils/network.ts";
 
 const PROFILE_FETCH_TIMEOUT_MS = 30_000;
 

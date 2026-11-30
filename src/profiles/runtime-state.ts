@@ -12,10 +12,10 @@ import {
   SettingsManager,
   VERSION,
 } from "@earendil-works/pi-coding-agent";
-import { inspectInstalledPackageCompatibility, satisfiesRange } from "../doctor/compatibility.js";
-import { getInstalledPackagesAllScopes } from "../packages/discovery.js";
-import { type InstalledPackage } from "../types/index.js";
-import { isProjectTrusted } from "../utils/mode.js";
+import { inspectInstalledPackageCompatibility, satisfiesRange } from "../doctor/compatibility.ts";
+import { getInstalledPackagesAllScopes } from "../packages/discovery.ts";
+import { type InstalledPackage } from "../types/index.ts";
+import { isProjectTrusted } from "../utils/mode.ts";
 import {
   getPackageSourceKind,
   normalizePackageIdentity,
@@ -23,10 +23,10 @@ import {
   parsePackageNameAndVersion,
   splitGitRepoAndRef,
   stripGitSourcePrefix,
-} from "../utils/package-source.js";
-import { getProjectConfigDir } from "../utils/pi-paths.js";
-import { readPackageManifestSnapshot } from "./checksum.js";
-import { type ProfilePackageDiagnostic } from "./compare.js";
+} from "../utils/package-source.ts";
+import { getProjectConfigDir } from "../utils/pi-paths.ts";
+import { readPackageManifestSnapshot } from "./checksum.ts";
+import { type ProfilePackageDiagnostic } from "./compare.ts";
 import {
   type ExtmgrProfile,
   getEffectivePackageSource,
@@ -35,7 +35,7 @@ import {
   isImmutableGitRef,
   normalizeProfile,
   type ProfilePackage,
-} from "./schema.js";
+} from "./schema.ts";
 
 /** Resolve relative local profile sources against their scope root. */
 export function profileMutationSource(pkg: ProfilePackage, cwd: string): string {

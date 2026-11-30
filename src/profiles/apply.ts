@@ -4,7 +4,7 @@ import {
   getProfilePackageIdentity,
   inferPackageResolution,
   type ProfilePackage,
-} from "./schema.js";
+} from "./schema.ts";
 
 export interface ProfilePlan {
   add: ProfilePackage[];

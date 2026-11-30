@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test, { mock } from "node:test";
-import { isTimerRunning, MAX_TIMER_DELAY_MS, startTimer, stopTimer } from "../src/utils/timer.js";
+import { isTimerRunning, MAX_TIMER_DELAY_MS, startTimer, stopTimer } from "../src/utils/timer.ts";
 
 const MONTH_MS = 30 * 24 * 60 * 60 * 1000;
 
