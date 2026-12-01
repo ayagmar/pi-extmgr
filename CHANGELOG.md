@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.5.0](https://github.com/ayagmar/pi-extmgr/compare/v0.4.2...v0.5.0) (2026-12-01)
+
+### ⚠ BREAKING CHANGES
+
+* pi-extmgr now requires pi >= 1.6.0. Stay on pi-extmgr
+  0.4.x for pi 1.0.1 to 1.5.x.
+
+### Bug Fixes
+
+* declare the pi >= 1.6.0 peer range and resolve the fake npm path safely ([a3cd794](https://github.com/ayagmar/pi-extmgr/commit/a3cd7946f736ba857f5ef4f165e553ce2e5261d6))
+
+### Performance Improvements
+
+* write relative imports as .ts so pi loads the package in ~60ms, not ~1.3s ([ca4e9bc](https://github.com/ayagmar/pi-extmgr/commit/ca4e9bc70600f6167f755a422e03178216e5d96f)), closes [#38](https://github.com/ayagmar/pi-extmgr/issues/38), references [#38](https://github.com/ayagmar/pi-extmgr/issues/38)
+
+### Code Refactoring
+
+* use pi's package manager APIs instead of private patches ([e676093](https://github.com/ayagmar/pi-extmgr/commit/e67609331e99c62ad24a9e51d15622b3de222569))
+
 ## [0.4.2](https://github.com/ayagmar/pi-extmgr/compare/v0.4.1...v0.4.2) (2026-10-21)
 
 ### Features
