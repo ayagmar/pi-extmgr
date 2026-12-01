@@ -1,114 +1,98 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import {
-  DefaultPackageManager,
-  getAgentDir,
-  SettingsManager,
-} from "@earendil-works/pi-coding-agent";
-import { getPackageCatalog, suppressPackageManagerOutput } from "../src/packages/catalog.ts";
+import { getPackageCatalog } from "../src/packages/catalog.ts";
 import { comparePackageScopes, movePackageBetweenScopes } from "../src/packages/scopes.ts";
 
-void test("TUI output shim drains captured streams and preserves child errors", async () => {
-  const events: string[] = [];
-  const child = {
-    stdout: { resume: () => events.push("stdout") },
-    stderr: { resume: () => events.push("stderr") },
-    once: (event: string, listener: (error: Error) => void) => {
-      if (event === "error") listener(new Error("child failed"));
-      return child;
-    },
-  };
-  const runners = {
-    runCommand: () => Promise.resolve(),
-    runCommandCapture: () => Promise.resolve(""),
-  };
-  const manager = {
-    spawnCommand: () => {
-      throw new Error("inherited output should not be used");
-    },
-    spawnCaptureCommand: () => child,
-    ...runners,
-  };
-
-  suppressPackageManagerOutput(manager);
-  const result = (manager.spawnCommand as (...args: unknown[]) => typeof child)("git", []);
-  result.once("error", (error: Error) => events.push(error.message));
-  assert.deepEqual(events, ["stdout", "stderr", "child failed"]);
-
-  assert.throws(
-    () => suppressPackageManagerOutput({ spawnCaptureCommand: () => child, ...runners }),
-    /spawnCommand is unavailable/
-  );
-  assert.throws(
-    () => suppressPackageManagerOutput({ spawnCommand: () => child, ...runners }),
-    /spawnCaptureCommand is unavailable/
-  );
-  assert.throws(
-    () =>
-      suppressPackageManagerOutput({
-        spawnCommand: () => child,
-        spawnCaptureCommand: () => child,
-        runCommandCapture: runners.runCommandCapture,
-      }),
-    /runCommand is unavailable/
-  );
-  assert.throws(
-    () =>
-      suppressPackageManagerOutput({
-        spawnCommand: () => child,
-        spawnCaptureCommand: () => child,
-        runCommand: runners.runCommand,
-      }),
-    /runCommandCapture is unavailable/
-  );
-
-  const invalidChildManager = {
-    spawnCommand: () => child,
-    spawnCaptureCommand: () => undefined,
-    ...runners,
-  };
-  suppressPackageManagerOutput(invalidChildManager);
-  assert.throws(() => invalidChildManager.spawnCommand(), /invalid child process/);
-});
-
-void test("TUI output shim keeps the npm error text when pi's install fails", async () => {
-  const cwd = await mkdtemp(join(tmpdir(), "pi-extmgr-suppressed-install-"));
-  try {
-    const agentDir = getAgentDir();
-    const settingsManager = SettingsManager.create(cwd, agentDir, { projectTrusted: false });
-    const manager = new DefaultPackageManager({ cwd, agentDir, settingsManager });
-    // Every command pi spawns prints an npm-style reason to stderr and fails.
-    (manager as unknown as { spawnCaptureCommand: () => unknown }).spawnCaptureCommand = () =>
-      spawn(
-        process.execPath,
-        ["-e", "process.stderr.write('npm ERR! 404 Not Found - typo-pkg'); process.exit(1)"],
-        { stdio: ["ignore", "pipe", "pipe"] }
-      );
-    suppressPackageManagerOutput(manager);
-
-    await assert.rejects(manager.install("npm:typo-pkg"), /failed with code 1: npm ERR! 404/);
-  } finally {
-    await rm(cwd, { recursive: true, force: true });
+/**
+ * A settings.json `npmCommand` that stands in for npm. `npm view` prints the version in
+ * latest.txt; `npm install` fails with the text in fail.txt when it exists, otherwise writes
+ * each package at that version under --prefix.
+ */
+const FAKE_NPM = `
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+const here = dirname(new URL(import.meta.url).pathname);
+const latest = readFileSync(join(here, "latest.txt"), "utf8").trim();
+const args = process.argv.slice(2);
+if (args[0] === "view") {
+  process.stdout.write(JSON.stringify(latest));
+} else if (args[0] === "install") {
+  const failure = join(here, "fail.txt");
+  if (existsSync(failure)) {
+    process.stderr.write(readFileSync(failure, "utf8"));
+    process.exit(1);
   }
+  const prefix = args[args.indexOf("--prefix") + 1];
+  for (const spec of args.slice(1, args.indexOf("--prefix"))) {
+    const name = spec.replace(/@[^@/]*$/, "");
+    const dir = join(prefix, "node_modules", name);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ name, version: latest }));
+  }
+}
+`;
+
+async function withFakeNpm(
+  run: (env: {
+    cwd: string;
+    setLatest: (version: string) => Promise<void>;
+    failWith: (text: string) => Promise<void>;
+  }) => Promise<void>
+): Promise<void> {
+  const root = await mkdtemp(join(tmpdir(), "pi-extmgr-fake-npm-"));
+  const agentDir = join(root, "agent");
+  const cwd = join(root, "project");
+  const bin = join(root, "bin");
+  const previousAgentDir = process.env.PI_CODING_AGENT_DIR;
+  process.env.PI_CODING_AGENT_DIR = agentDir;
+  try {
+    await mkdir(agentDir, { recursive: true });
+    await mkdir(cwd, { recursive: true });
+    await mkdir(bin, { recursive: true });
+    await writeFile(join(bin, "npm.mjs"), FAKE_NPM, "utf8");
+    await writeFile(join(bin, "latest.txt"), "1.0.0", "utf8");
+    await writeFile(
+      join(agentDir, "settings.json"),
+      JSON.stringify({
+        packages: ["npm:demo-pkg"],
+        npmCommand: [process.execPath, join(bin, "npm.mjs")],
+      }),
+      "utf8"
+    );
+    await run({
+      cwd,
+      setLatest: (version) => writeFile(join(bin, "latest.txt"), version, "utf8"),
+      failWith: (text) => writeFile(join(bin, "fail.txt"), text, "utf8"),
+    });
+  } finally {
+    if (previousAgentDir === undefined) delete process.env.PI_CODING_AGENT_DIR;
+    else process.env.PI_CODING_AGENT_DIR = previousAgentDir;
+    await rm(root, { recursive: true, force: true });
+  }
+}
+
+void test("package catalog keeps npm's error text when output is kept out of the TUI", async () => {
+  await withFakeNpm(async ({ cwd, failWith }) => {
+    await failWith("npm ERR! 404 Not Found - typo-pkg");
+    const catalog = getPackageCatalog(cwd, false, { suppressOutput: true });
+    await assert.rejects(catalog.install("npm:typo-pkg", "global"), /npm ERR! 404 Not Found/);
+  });
 });
 
-void test("TUI output shim keeps only the end of very long command errors", async () => {
-  const manager = {
-    spawnCommand: () => ({}),
-    spawnCaptureCommand: () => ({}),
-    runCommand: () => Promise.resolve(),
-    runCommandCapture: () =>
-      Promise.reject(new Error(`npm install failed with code 1: ${"x".repeat(10_000)}TAIL`)),
-  };
-  suppressPackageManagerOutput(manager);
-  await assert.rejects(manager.runCommand(), (error: Error) => {
-    assert.ok(error.message.length <= 4001);
-    assert.ok(error.message.endsWith("TAIL"));
-    return true;
+void test("package catalog update reports whether pi's update changed an install", async () => {
+  await withFakeNpm(async ({ cwd, setLatest }) => {
+    const catalog = getPackageCatalog(cwd, false, { suppressOutput: true });
+
+    // The install is missing; pi's update() reinstalls it.
+    assert.equal(await catalog.update("npm:demo-pkg"), true);
+    // Nothing newer on the registry.
+    assert.equal(await catalog.update("npm:demo-pkg"), false);
+    // A newer version gets installed.
+    await setLatest("1.1.0");
+    assert.equal(await catalog.update(), true);
   });
 });
 
@@ -267,45 +251,6 @@ void test("package catalog lists project packages first with pi's installed path
       ["project:npm:demo", "project:./local-pkg"]
     );
   } finally {
-    if (previousAgentDir === undefined) delete process.env.PI_CODING_AGENT_DIR;
-    else process.env.PI_CODING_AGENT_DIR = previousAgentDir;
-    await rm(root, { recursive: true, force: true });
-  }
-});
-
-void test("package catalog update reports whether pi's update changed an install", async () => {
-  const root = await mkdtemp(join(tmpdir(), "pi-extmgr-catalog-update-"));
-  const agentDir = join(root, "agent");
-  const cwd = join(root, "project");
-  const previousAgentDir = process.env.PI_CODING_AGENT_DIR;
-  const originalUpdate = DefaultPackageManager.prototype.update;
-  process.env.PI_CODING_AGENT_DIR = agentDir;
-  try {
-    await mkdir(agentDir, { recursive: true });
-    await writeFile(
-      join(agentDir, "settings.json"),
-      JSON.stringify({ packages: ["npm:demo-pkg"] }),
-      "utf8"
-    );
-    const installDir = join(agentDir, "npm", "node_modules", "demo-pkg");
-    const writeVersion = async (version: string) => {
-      await mkdir(installDir, { recursive: true });
-      await writeFile(join(installDir, "package.json"), JSON.stringify({ version }), "utf8");
-    };
-
-    // The install dir is missing; pi's update() reinstalls it.
-    DefaultPackageManager.prototype.update = () => writeVersion("1.0.0");
-    assert.equal(await getPackageCatalog(cwd).update("npm:demo-pkg"), true);
-
-    // Nothing newer: pi's update() leaves the install alone.
-    DefaultPackageManager.prototype.update = () => Promise.resolve();
-    assert.equal(await getPackageCatalog(cwd).update("npm:demo-pkg"), false);
-
-    // A newer version gets installed.
-    DefaultPackageManager.prototype.update = () => writeVersion("1.1.0");
-    assert.equal(await getPackageCatalog(cwd).update(), true);
-  } finally {
-    DefaultPackageManager.prototype.update = originalUpdate;
     if (previousAgentDir === undefined) delete process.env.PI_CODING_AGENT_DIR;
     else process.env.PI_CODING_AGENT_DIR = previousAgentDir;
     await rm(root, { recursive: true, force: true });
