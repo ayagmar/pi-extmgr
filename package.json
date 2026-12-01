@@ -49,8 +49,8 @@
     "release:dry": "release-it --ci --dry-run"
   },
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": "*",
-    "@earendil-works/pi-tui": "*"
+    "@earendil-works/pi-coding-agent": ">=1.6.0",
+    "@earendil-works/pi-tui": ">=1.6.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.15",
