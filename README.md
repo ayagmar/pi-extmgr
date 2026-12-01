@@ -24,7 +24,7 @@ pi install git:github.com/ayagmar/pi-extmgr
 
 If Pi is already running, use `/reload`.
 
-Requires Pi `>=1.0.1` and Node.js `>=22.19.0`. Use pi-extmgr `0.3.x` with older Pi releases.
+Requires Pi `>=1.6.0` and Node.js `>=22.19.0`. Use pi-extmgr `0.4.x` with Pi 1.0.1 to 1.5.x, and `0.3.x` with older Pi releases.
 
 Update it with `pi update npm:pi-extmgr` or `pi update --extensions` (a bare `pi update` only updates Pi itself).
 Project-scoped installs (`pi install npm:pi-extmgr -l`) need the project to be trusted.
