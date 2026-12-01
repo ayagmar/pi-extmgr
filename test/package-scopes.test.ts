@@ -13,8 +13,8 @@ import { comparePackageScopes, movePackageBetweenScopes } from "../src/packages/
  */
 const FAKE_NPM = `
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-const here = dirname(new URL(import.meta.url).pathname);
+import { join } from "node:path";
+const here = import.meta.dirname;
 const latest = readFileSync(join(here, "latest.txt"), "utf8").trim();
 const args = process.argv.slice(2);
 if (args[0] === "view") {
