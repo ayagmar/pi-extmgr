@@ -28,6 +28,8 @@ Object.assign(process.env, {
   GIT_CONFIG_NOSYSTEM: "1",
   PATH: emptyBinDir,
 });
+// pi skips every package install and update when PI_OFFLINE is set in the host shell.
+delete process.env.PI_OFFLINE;
 
 globalThis.fetch = async (input) => {
   const target = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
